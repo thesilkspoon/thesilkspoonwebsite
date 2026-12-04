@@ -4,93 +4,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Handmade, melt-in-your-mouth fudge from The Silk Spoon.">
   <title>The Silk Spoon | Handmade Fudge</title>
-  <meta name="description" content="Discover handmade fudge from The Silk Spoon. Whisked with elegance, baked to perfection.">
   <style>
     :root {
       --brown: #8A502F;
+      --dark: #493022;
       --peach: #FDDCCE;
       --cream: #FFF9F5;
-      --dark: #493022;
-      --white: #FFFFFF;
+      --blush: #F8E9E1;
+      --line: #E9CFC1;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: Georgia, 'Times New Roman', serif;
-      background: var(--cream);
       color: var(--dark);
-      line-height: 1.6;
+      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
     }
 
     a { color: inherit; }
 
-    header {
-      background: var(--peach);
+    .brand-header {
       text-align: center;
-      padding: 25px 20px 18px;
+      padding: 18px 16px 14px;
+      background: var(--peach);
     }
 
-    .logo {
-      width: min(100%, 440px);
-      max-height: 300px;
-      object-fit: contain;
+    .brand-logo {
       display: block;
-      margin: 0 auto;
+      width: min(230px, 65vw);
+      max-height: 190px;
+      object-fit: contain;
+      margin: 0 auto 5px;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--brown);
     }
 
     nav {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 25px;
-      padding: 15px;
+      gap: 10px 30px;
+      padding: 13px 16px;
       background: var(--brown);
       color: white;
-      font-family: Arial, sans-serif;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .7px;
     }
 
-    nav a {
-      text-decoration: none;
-      font-size: 14px;
-    }
-
+    nav a { text-decoration: none; }
     nav a:hover { text-decoration: underline; }
 
     .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: linear-gradient(135deg, #FDDCCE, #FFF9F5);
+      min-height: 330px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 42px max(7vw, 22px);
+      background: linear-gradient(
+        90deg,
+        rgba(253,220,206,.92),
+        rgba(253,220,206,.55)
+      ), url("images/traditional-vanilla.jpeg") center/cover;
     }
 
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 58px);
+    .hero-copy { max-width: 480px; }
+
+    .eyebrow {
       color: var(--brown);
-      margin: 0 0 15px;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: var(--brown);
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.04;
+      font-style: italic;
       font-weight: normal;
     }
 
-    .hero p {
-      font-size: 19px;
-      max-width: 620px;
-      margin: 0 auto 25px;
+    .hero-copy p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0 12px 15px rgba(73,48,34,.18));
     }
 
     .button {
       display: inline-block;
+      padding: 12px 23px;
+      border-radius: 30px;
       background: var(--brown);
       color: white;
-      padding: 13px 25px;
-      border-radius: 30px;
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      margin: 5px;
-      transition: 0.2s;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .7px;
+      transition: transform .2s, background .2s;
     }
 
     .button:hover {
@@ -98,325 +128,512 @@
       transform: translateY(-2px);
     }
 
-    section {
-      padding: 65px 20px;
-      max-width: 1150px;
-      margin: auto;
-    }
+    section { padding: 48px 6vw; }
 
     .section-heading {
       text-align: center;
-      color: var(--brown);
-      font-size: 36px;
-      font-weight: normal;
       margin: 0 0 10px;
+      font-size: 34px;
+      color: var(--brown);
     }
 
     .section-intro {
       text-align: center;
-      max-width: 650px;
-      margin: 0 auto 35px;
+      margin: 0 auto 28px;
+      max-width: 720px;
+      line-height: 1.6;
     }
 
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
     .product-card {
-      background: white;
-      border-radius: 15px;
       overflow: hidden;
-      box-shadow: 0 5px 20px rgba(90, 55, 35, 0.09);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 5px 15px rgba(73,48,34,.06);
       text-align: center;
-      padding-bottom: 25px;
     }
 
-    .product-card img {
+    .product-photo {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
-      background: var(--peach);
+      height: 220px;
       display: block;
+      object-fit: cover;
+      background: var(--blush);
     }
 
-    .product-card h3 {
-      color: var(--brown);
-      font-size: 25px;
-      font-weight: normal;
-      margin: 20px 10px 5px;
+    .product-photo.contain {
+      object-fit: contain;
+      padding: 8px;
     }
 
-    .product-card p {
-      padding: 0 18px;
-      margin: 5px 0 15px;
+    .product-content { padding: 17px 18px 20px; }
+
+    .product-content h3 {
+      margin: 0 0 7px;
+      font-size: 24px;
     }
 
-    .prices {
-      margin: 15px auto;
-      width: 85%;
-      border-collapse: collapse;
-      font-family: Arial, sans-serif;
+    .product-content p {
+      min-height: 42px;
+      margin: 0 0 14px;
+      line-height: 1.45;
       font-size: 14px;
     }
 
-    .prices td {
-      padding: 8px;
-      border-bottom: 1px solid #f1dfd5;
+    .prices {
+      margin: 0 0 16px;
+      font: 14px Arial, sans-serif;
     }
 
-    .prices td:last-child {
-      text-align: right;
-      font-weight: bold;
-      color: var(--brown);
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      margin: 3px 0;
+      background: var(--blush);
+      border-radius: 4px;
     }
 
-    .about {
+    .product-card .button {
+      display: block;
+      margin: 0 auto;
+      max-width: 220px;
+    }
+
+    .story {
       background: var(--peach);
-      max-width: none;
       text-align: center;
+      padding: 40px 22px;
     }
 
-    .about-inner {
-      max-width: 750px;
+    .story p {
+      max-width: 760px;
+      margin: 15px auto 0;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1050px;
       margin: auto;
     }
 
-    .about-inner p {
-      font-size: 18px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-top: 30px;
-    }
-
-    .info-card {
-      background: white;
-      border-radius: 14px;
-      padding: 25px;
+    .service {
       text-align: center;
+      padding: 10px 15px;
     }
 
-    .info-card h3 {
+    .service .symbol {
+      font-size: 32px;
       color: var(--brown);
-      font-size: 21px;
-      font-weight: normal;
     }
 
-    .faq-item {
-      background: white;
-      padding: 18px 22px;
-      border-radius: 10px;
-      margin: 12px auto;
-      max-width: 750px;
+    .service h3 {
+      margin: 8px 0;
+      font-size: 22px;
     }
 
-    .faq-item h3 {
-      color: var(--brown);
-      margin: 0 0 5px;
-      font-size: 18px;
+    .service p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 14px;
     }
 
-    .faq-item p { margin: 0; }
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      margin: 9px 0;
+      padding: 13px 17px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fffaf7;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    details p {
+      margin: 10px 0 0;
+      line-height: 1.6;
+    }
 
     .contact {
       text-align: center;
       background: var(--peach);
-      max-width: none;
+      border-radius: 45px 45px 0 0;
+      padding: 42px 20px;
+    }
+
+    .contact h2 {
+      margin: 0 0 10px;
+      color: var(--brown);
+      font-size: 38px;
+      font-style: italic;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .button.outline {
+      background: transparent;
+      color: var(--brown);
+      border: 1px solid var(--brown);
+    }
+
+    .button.outline:hover {
+      background: var(--brown);
+      color: white;
     }
 
     footer {
-      text-align: center;
-      padding: 25px 15px;
+      padding: 20px;
       background: var(--brown);
-      color: white;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
+      color: var(--cream);
+      text-align: center;
+      font: 11px/1.8 Arial, sans-serif;
+      letter-spacing: .7px;
     }
 
-    footer a { color: white; }
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 35px 22px;
+      }
 
-    @media (max-width: 600px) {
-      nav { gap: 13px; }
-      nav a { font-size: 12px; }
-      .hero { padding: 55px 18px; }
-      section { padding: 48px 17px; }
-      .product-card img { height: 230px; }
+      .hero-copy { margin: auto; }
+      .hero-image { max-height: 230px; }
+
+      .products {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+      }
+
+      .product-photo { height: 240px; }
+
+      .services {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      section { padding: 38px 20px; }
+
+      nav {
+        gap: 10px 17px;
+        font-size: 11px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <img class="logo" src="silk-spoon-logo.jpeg" alt="The Silk Spoon logo">
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#products">Our Fudge</a>
-  <a href="#about">Our Story</a>
-  <a href="#delivery">Delivery</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<main>
-  <div class="hero" id="home">
-    <h1>A Little Spoonful of Happiness</h1>
-    <p>Handmade fudge, made with love and a little bit of magic.</p>
-    <p><em>Whisked with elegance, baked to perfection.</em></p>
-    <a class="button" href="#products">Explore Our Fudge</a>
-    <a class="button" href="https://wa.me/27718955079">Order on WhatsApp</a>
-  </div>
-
-  <section id="products">
-    <h2 class="section-heading">Our Fudge Collection</h2>
-    <p class="section-intro">
-      Three delicious favourites, lovingly made for those moments
-      when only something sweet will do.
+  <header class="brand-header" id="home">
+    <img class="brand-logo" src="images/logo.jpeg" alt="The Silk Spoon logo">
+    <p class="brand-tagline">
+      Whisked with elegance, baked to perfection
     </p>
+  </header>
 
-    <div class="products">
+  <nav aria-label="Main navigation">
+    <a href="#home">HOME</a>
+    <a href="#fudge">OUR FUDGE</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#delivery">DELIVERY</a>
+    <a href="#faqs">FAQS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 
-      <article class="product-card">
-        <img src="traditional-vanilla.png"
-             alt="Traditional Vanilla handmade fudge">
-        <h3>Traditional Vanilla</h3>
-        <p>A classic favourite with that nostalgic, homemade fudge feeling.</p>
-        <table class="prices">
-          <tr><td>Small</td><td>R30</td></tr>
-          <tr><td>Medium</td><td>R55</td></tr>
-          <tr><td>Large</td><td>R90</td></tr>
-        </table>
-        <a class="button"
-           href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Traditional%20Vanilla%20fudge.">
-          Order Vanilla
-        </a>
-      </article>
+  <main>
 
-      <article class="product-card">
-        <img src="coffee-fudge.jpeg"
-             alt="Homemade Coffee Fudge">
-        <h3>Coffee Fudge</h3>
-        <p>A delicious coffee-inspired treat for your sweet cravings.</p>
-        <table class="prices">
-          <tr><td>Small</td><td>R45</td></tr>
-          <tr><td>Medium</td><td>R70</td></tr>
-          <tr><td>Large</td><td>R105</td></tr>
-        </table>
-        <a class="button"
-           href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Coffee%20Fudge.">
-          Order Coffee Fudge
-        </a>
-      </article>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Handmade with love</div>
+        <h1>A Little Spoonful<br>of Happiness</h1>
+        <p>
+          Handmade fudge, made with love and a little bit of magic.
+        </p>
+        <p>
+          <em>Whisked with elegance, baked to perfection.</em>
+        </p>
+        <a class="button" href="#fudge">EXPLORE OUR FUDGE</a>
+      </div>
 
-      <article class="product-card">
-        <img src="miss-marie.jpeg"
-             alt="Miss Marie chocolate biscuit fudge">
-        <h3>Miss Marie</h3>
-        <p>Chocolate fudge with delicious biscuit pieces throughout.</p>
-        <table class="prices">
-          <tr><td>Small</td><td>R50</td></tr>
-          <tr><td>Medium</td><td>R75</td></tr>
-          <tr><td>Large</td><td>R110</td></tr>
-        </table>
-        <a class="button"
-           href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Miss%20Marie%20fudge.">
-          Order Miss Marie
-        </a>
-      </article>
+      <img
+        class="hero-image"
+        src="images/traditional-vanilla.jpeg"
+        alt="The Silk Spoon Traditional Vanilla fudge"
+      >
+    </section>
 
-    </div>
-  </section>
+    <section id="fudge">
+      <h2 class="section-heading">Our Fudge Collection</h2>
+      <p class="section-intro">
+        Three delicious favourites, lovingly made for those moments
+        when only something sweet will do.
+      </p>
 
-  <section class="about" id="about">
-    <div class="about-inner">
+      <div class="products">
+
+        <!-- FIRST: COFFEE FUDGE -->
+
+        <article class="product-card">
+          <img
+            class="product-photo contain"
+            src="images/coffee-fudge.png"
+            alt="Coffee Fudge"
+          >
+
+          <div class="product-content">
+            <h3>Coffee Fudge</h3>
+            <p>
+              A delicious coffee-inspired treat for your sweet cravings.
+            </p>
+
+            <div class="prices">
+              <div class="price-row">
+                <span>Small</span><strong>R45</strong>
+              </div>
+              <div class="price-row">
+                <span>Medium</span><strong>R70</strong>
+              </div>
+              <div class="price-row">
+                <span>Large</span><strong>R105</strong>
+              </div>
+            </div>
+
+            <a
+              class="button"
+              href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Coffee%20Fudge."
+              target="_blank"
+              rel="noopener"
+            >
+              ORDER COFFEE
+            </a>
+          </div>
+        </article>
+
+        <!-- SECOND: TRADITIONAL VANILLA -->
+
+        <article class="product-card">
+          <img
+            class="product-photo"
+            src="images/traditional-vanilla.jpeg"
+            alt="Traditional Vanilla fudge"
+          >
+
+          <div class="product-content">
+            <h3>Traditional Vanilla</h3>
+            <p>
+              A classic favourite with that nostalgic,
+              homemade fudge feeling.
+            </p>
+
+            <div class="prices">
+              <div class="price-row">
+                <span>Small</span><strong>R30</strong>
+              </div>
+              <div class="price-row">
+                <span>Medium</span><strong>R55</strong>
+              </div>
+              <div class="price-row">
+                <span>Large</span><strong>R90</strong>
+              </div>
+            </div>
+
+            <a
+              class="button"
+              href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Traditional%20Vanilla%20fudge."
+              target="_blank"
+              rel="noopener"
+            >
+              ORDER VANILLA
+            </a>
+          </div>
+        </article>
+
+        <!-- THIRD: MISS MARIE -->
+
+        <article class="product-card">
+          <img
+            class="product-photo"
+            src="images/miss-marie.jpeg"
+            alt="Miss Marie chocolate fudge with biscuit pieces"
+          >
+
+          <div class="product-content">
+            <h3>Miss Marie</h3>
+            <p>
+              Chocolate fudge with delicious biscuit pieces throughout.
+            </p>
+
+            <div class="prices">
+              <div class="price-row">
+                <span>Small</span><strong>R50</strong>
+              </div>
+              <div class="price-row">
+                <span>Medium</span><strong>R75</strong>
+              </div>
+              <div class="price-row">
+                <span>Large</span><strong>R110</strong>
+              </div>
+            </div>
+
+            <a
+              class="button"
+              href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Miss%20Marie."
+              target="_blank"
+              rel="noopener"
+            >
+              ORDER MISS MARIE
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="eyebrow">A little about us</div>
       <h2 class="section-heading">A Little About Us</h2>
       <p>
         Hi, I am just a girl who likes to make fudge.
-        Fudge that will change your world. Fudge like your
-        Ouma used to make. Fudge that will melt in your mouth.
+        Fudge that will change your world.
+        Fudge like your Ouma used to make.
+        Fudge that will melt in your mouth.
+        Why are you still reading? Go buy my fudge (please)..
       </p>
-      <p>
-        Why are you still reading? Go buy my fudge (please)...
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section id="delivery">
-    <h2 class="section-heading">The Sweet Details</h2>
-    <p class="section-intro">
-      Getting your fudge fix should be easy.
-    </p>
+    <section id="delivery">
+      <div class="services">
 
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>🚗 Delivery</h3>
-        <p>Delivery is available. Contact us on WhatsApp to arrange your order and confirm delivery details.</p>
+        <div class="service">
+          <div class="symbol" aria-hidden="true">♧</div>
+          <h3>Delivery</h3>
+          <p>
+            Delivery is available. Contact us on WhatsApp
+            to arrange your order and confirm delivery details.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="symbol" aria-hidden="true">♧</div>
+          <h3>Collection</h3>
+          <p>
+            Prefer to collect? Get in touch and we'll
+            arrange collection details with you.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="symbol" aria-hidden="true">♡</div>
+          <h3>Special Occasions</h3>
+          <p>
+            Need something sweet for a celebration or a gift?
+            Contact us to discuss your ideas.
+          </p>
+        </div>
+
       </div>
-      <div class="info-card">
-        <h3>🤎 Collection</h3>
-        <p>Prefer to collect? Get in touch and we'll arrange collection details with you.</p>
+    </section>
+
+    <section id="faqs">
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+
+      <div class="faq">
+
+        <details>
+          <summary>What flavours do you offer?</summary>
+          <p>
+            We currently offer Coffee Fudge,
+            Traditional Vanilla and Miss Marie.
+          </p>
+        </details>
+
+        <details>
+          <summary>What sizes are available?</summary>
+          <p>
+            Our fudge is available in small, medium and large sizes.
+            Prices are shown with each flavour.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I arrange delivery?</summary>
+          <p>
+            Yes, delivery is available.
+            Please contact us on WhatsApp to confirm the details.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I place an order?</summary>
+          <p>
+            Choose your favourite flavour and tap its WhatsApp
+            order button, or contact us directly.
+          </p>
+        </details>
+
       </div>
-      <div class="info-card">
-        <h3>🎁 Special Occasions</h3>
-        <p>Need something sweet for a celebration or a gift? Contact us to discuss your ideas.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Let's Make Life Sweeter</h2>
+      <p>Ready for your next fudge obsession?</p>
+
+      <div class="contact-actions">
+        <a
+          class="button"
+          href="https://wa.me/27718955079"
+          target="_blank"
+          rel="noopener"
+        >
+          WhatsApp Us
+        </a>
+
+        <a
+          class="button outline"
+          href="https://www.instagram.com/the.silk.spoon/"
+          target="_blank"
+          rel="noopener"
+        >
+          Follow on Instagram
+        </a>
       </div>
-    </div>
-  </section>
 
-  <section id="faq">
-    <h2 class="section-heading">Frequently Asked Questions</h2>
+      <p>@the.silk.spoon</p>
+    </section>
 
-    <div class="faq-item">
-      <h3>What flavours do you offer?</h3>
-      <p>Traditional Vanilla, Coffee Fudge and Miss Marie.</p>
-    </div>
+  </main>
 
-    <div class="faq-item">
-      <h3>What sizes are available?</h3>
-      <p>Small, medium and large portions are available for all three flavours.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can I arrange delivery?</h3>
-      <p>Yes! Delivery and collection can both be arranged. Contact us for details.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do I place an order?</h3>
-      <p>Simply tap one of our WhatsApp order buttons or message us directly.</p>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2 class="section-heading">Let's Make Life Sweeter</h2>
-    <p>Ready for your next fudge obsession?</p>
-
-    <a class="button" href="https://wa.me/27718955079">
-      Chat to Us on WhatsApp
-    </a>
-
-    <a class="button" href="https://www.instagram.com/the.silk.spoon/"
-       target="_blank" rel="noopener">
-      Follow Us on Instagram
-    </a>
-
-    <p style="margin-top:25px;">
-      Instagram: @the.silk.spoon
-    </p>
-  </section>
-</main>
-
-<footer>
-  <p>THE SILK SPOON</p>
-  <p>Whisked with elegance, baked to perfection.</p>
-  <p>© 2026 The Silk Spoon. Made with love. 🤎</p>
-</footer>
+  <footer>
+    THE SILK SPOON |
+    WHISKED WITH ELEGANCE, BAKED TO PERFECTION
+    <br>
+    © 2026 The Silk Spoon. Made with love. ♡
+  </footer>
 
 </body>
 </html>
