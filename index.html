@@ -610,6 +610,83 @@
       </div>
     </section>
 
+<section id="build-box">
+  <div class="custom-box">
+
+    <div class="eyebrow" style="text-align:center">
+      Made just the way you like it
+    </div>
+
+    <h2>Build Your Own Fudge Box ♡</h2>
+
+    <p class="custom-box-intro">
+      Can't choose just one favourite?
+      Create your own delicious combination!
+      Choose your flavours, sizes and quantities below.
+    </p>
+
+    <div class="custom-item">
+      <div>
+        <label for="coffee-size">Coffee Fudge</label>
+        <select id="coffee-size" class="fudge-size">
+          <option value="Small">Small - R45</option>
+          <option value="Medium">Medium - R70</option>
+          <option value="Large">Large - R105</option>
+        </select>
+      </div>
+      <div class="quantity-field">
+        <label for="coffee-qty">Quantity</label>
+        <input id="coffee-qty" type="number" min="0" max="99" value="0">
+      </div>
+    </div>
+
+    <div class="custom-item">
+      <div>
+        <label for="vanilla-size">Traditional Vanilla</label>
+        <select id="vanilla-size" class="fudge-size">
+          <option value="Small">Small - R30</option>
+          <option value="Medium">Medium - R55</option>
+          <option value="Large">Large - R90</option>
+        </select>
+      </div>
+      <div class="quantity-field">
+        <label for="vanilla-qty">Quantity</label>
+        <input id="vanilla-qty" type="number" min="0" max="99" value="0">
+      </div>
+    </div>
+
+    <div class="custom-item">
+      <div>
+        <label for="marie-size">Miss Marie</label>
+        <select id="marie-size" class="fudge-size">
+          <option value="Small">Small - R50</option>
+          <option value="Medium">Medium - R75</option>
+          <option value="Large">Large - R110</option>
+        </select>
+      </div>
+      <div class="quantity-field">
+        <label for="marie-qty">Quantity</label>
+        <input id="marie-qty" type="number" min="0" max="99" value="0">
+      </div>
+    </div>
+
+    <div class="custom-total">
+      Your estimated order total
+      <strong id="fudge-total">R0</strong>
+      <small id="fudge-summary">Add your favourite fudge above!</small>
+    </div>
+
+    <button
+      type="button"
+      class="custom-order-button"
+      onclick="sendFudgeOrder()"
+    >
+      ORDER MY FUDGE BOX ON WHATSAPP ♡
+    </button>
+
+  </div>
+</section>
+
     <section class="story" id="story">
       <div class="eyebrow">A little about us</div>
       <h2 class="section-heading">A Little About Us</h2>
@@ -730,6 +807,108 @@
     <br>
     © 2026 The Silk Spoon. Made with love. ♡
   </footer>
+
+<script>
+const fudgePrices = {
+  coffee: { Small: 45, Medium: 70, Large: 105 },
+  vanilla: { Small: 30, Medium: 55, Large: 90 },
+  marie: { Small: 50, Medium: 75, Large: 110 }
+};
+
+const fudgeNames = {
+  coffee: "Coffee Fudge",
+  vanilla: "Traditional Vanilla",
+  marie: "Miss Marie"
+};
+
+function getFudgeOrder() {
+  let items = [];
+  let total = 0;
+
+  Object.keys(fudgePrices).forEach(flavour => {
+    const size = document.getElementById(flavour + "-size").value;
+    const quantityInput = document.getElementById(flavour + "-qty");
+    const quantity = Number(quantityInput.value);
+
+    if (!Number.isInteger(quantity) || quantity < 0 || quantity > 99) {
+      throw new Error("Please enter a whole quantity between 0 and 99.");
+    }
+
+    if (quantity > 0) {
+      const price = fudgePrices[flavour][size];
+      const subtotal = price * quantity;
+      total += subtotal;
+
+      items.push({
+        name: fudgeNames[flavour],
+        size,
+        quantity,
+        subtotal
+      });
+    }
+  });
+
+  return { items, total };
+}
+
+function updateFudgeTotal() {
+  try {
+    const order = getFudgeOrder();
+
+    document.getElementById("fudge-total").textContent =
+      "R" + order.total;
+
+    document.getElementById("fudge-summary").textContent =
+      order.items.length
+        ? order.items.map(item =>
+            item.quantity + " x " + item.size + " " + item.name
+          ).join(" • ")
+        : "Add your favourite fudge above!";
+  } catch (error) {
+    document.getElementById("fudge-total").textContent = "Check quantities";
+    document.getElementById("fudge-summary").textContent = error.message;
+  }
+}
+
+document.querySelectorAll("#build-box select, #build-box input")
+  .forEach(element => {
+    element.addEventListener("change", updateFudgeTotal);
+    element.addEventListener("input", updateFudgeTotal);
+  });
+
+function sendFudgeOrder() {
+  try {
+    const order = getFudgeOrder();
+
+    if (order.items.length === 0) {
+      alert("Please choose at least one fudge item first!");
+      return;
+    }
+
+    let message = "Hi The Silk Spoon! ♡\n\n";
+    message += "I'd like to build my own fudge box:\n\n";
+
+    order.items.forEach(item => {
+      message += item.quantity + " x " + item.size + " " +
+        item.name + " - R" + item.subtotal + "\n";
+    });
+
+    message += "\nEstimated total: R" + order.total;
+    message += "\n\nPlease confirm my order. Thank you!";
+
+    const whatsappURL =
+      "https://wa.me/27718955079?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+updateFudgeTotal();
+</script>
 
 </body>
 </html>
