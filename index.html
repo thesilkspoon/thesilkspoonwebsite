@@ -344,7 +344,103 @@
         font-size: 11px;
       }
     }
-  </style>
+ 
+/* BUILD YOUR OWN FUDGE BOX */
+
+.custom-box {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 30px 22px;
+  background: #FFF9F5;
+  border: 1px solid #E9CFC1;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(73,48,34,.07);
+}
+
+.custom-box h2 {
+  text-align: center;
+  color: #8A502F;
+  font-size: 32px;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.custom-box-intro {
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.custom-item {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 90px;
+  gap: 12px;
+  align-items: end;
+  padding: 15px 0;
+  border-bottom: 1px solid #E9CFC1;
+}
+
+.custom-item label {
+  display: block;
+  margin-bottom: 7px;
+  color: #493022;
+  font: 12px Arial, sans-serif;
+}
+
+.custom-item select,
+.custom-item input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #D8B9A8;
+  border-radius: 7px;
+  background: white;
+  color: #493022;
+  font-size: 14px;
+}
+
+.custom-total {
+  margin-top: 22px;
+  padding: 20px;
+  text-align: center;
+  background: #FDDCCE;
+  border-radius: 12px;
+}
+
+.custom-total strong {
+  display: block;
+  margin-top: 5px;
+  color: #8A502F;
+  font-size: 30px;
+}
+
+.custom-order-button {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border: 0;
+  border-radius: 30px;
+  background: #8A502F;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.custom-order-button:hover {
+  background: #493022;
+}
+
+@media(max-width: 550px) {
+  .custom-item {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .custom-item .quantity-field {
+    grid-column: 1 / -1;
+  }
+}
+ </style>
 </head>
 
 <body>
