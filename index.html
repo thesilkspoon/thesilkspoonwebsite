@@ -590,7 +590,7 @@
       <div class="hero-copy">
         <div class="eyebrow">Handmade with love</div>
 
-        <h1>A Little Spoonful<br>of Happiness</h1>
+        <h1>Little Blocks<br>of Yumminess</h1>
 
         <p>
           Handmade fudge, made with love and a little bit of magic.
@@ -625,8 +625,6 @@
         Three delicious favourites, lovingly made for those moments
         when only something sweet will do.
       </p>
-
-      <!-- JavaScript creates the three product cards here -->
 
       <div class="products" id="products"></div>
 
@@ -858,7 +856,6 @@
     const whatsappNumber = "27718955079";
 
     // SHOPPING CART
-    // Each flavour and size has its own quantity.
 
     const cart = {};
 
@@ -955,13 +952,9 @@
 
       if (cart[key] !== undefined) {
 
-        // Remove this size from the order
-
         delete cart[key];
 
       } else {
-
-        // Add this size with an initial quantity of one
 
         cart[key] = 1;
 
@@ -987,8 +980,6 @@
       const newQuantity = cart[key] + change;
 
       if (newQuantity <= 0) {
-
-        // Removing the last item deselects the pink bar
 
         delete cart[key];
 
@@ -1188,6 +1179,5 @@
 
 </body>
 </html>
-
 
 
