@@ -440,6 +440,101 @@
     grid-column: 1 / -1;
   }
 }
+
+/* CLICKABLE PINK PRODUCT PRICE BARS */
+
+.price-option {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:7px 10px;
+  margin:3px 0;
+  border:2px solid transparent;
+  border-radius:4px;
+  background:#F8E9E1;
+  color:#493022;
+  font:14px Arial,sans-serif;
+  cursor:pointer;
+  text-align:left;
+  transition:background .2s,border .2s;
+}
+
+.price-option:hover {
+  background:#FDDCCE;
+}
+
+.price-option.selected {
+  background:#FDDCCE;
+  border-color:#8A502F;
+  font-weight:bold;
+}
+
+.price-option .size-price {
+  font-weight:bold;
+}
+
+/* PLUS AND MINUS */
+
+.quantity-row {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  margin:5px 0 9px;
+}
+
+.quantity-row label {
+  font:12px Arial,sans-serif;
+  color:#493022;
+  margin-right:auto;
+}
+
+.quantity-btn {
+  width:30px;
+  height:30px;
+  border:none;
+  border-radius:50%;
+  background:#EFA6C5;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quantity-btn:hover {
+  background:#D77DA8;
+}
+
+.quantity-value {
+  min-width:20px;
+  text-align:center;
+  font:bold 15px Arial,sans-serif;
+}
+
+/* ORDER SUMMARY */
+
+#order-summary {
+  text-align:left;
+  font:14px/1.8 Arial,sans-serif;
+  margin:15px 0;
+}
+
+#order-summary .summary-line {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #E9CFC1;
+  padding:6px 0;
+}
+
+#whatsapp-button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
  </style>
 </head>
 
@@ -896,7 +991,308 @@ function sendFudgeOrder() {
 }
 
 updateFudgeTotal();
-</script>
+
+const products = [
+  {
+    id:"coffee",
+    name:"Coffee Fudge",
+    description:"A delicious coffee-inspired treat for your sweet cravings.",
+    image:"Images/coffee-fudge.jpeg",
+    prices:{Small:45,Medium:70,Large:105}
+  },
+  {
+    id:"vanilla",
+    name:"Traditional Vanilla",
+    description:"A classic favourite with that nostalgic, homemade fudge feeling.",
+    image:"Images/traditional-vanilla.png",
+    prices:{Small:30,Medium:55,Large:90}
+  },
+  {
+    id:"marie",
+    name:"Miss Marie",
+    description:"Chocolate fudge with delicious biscuit pieces throughout.",
+    image:"Images/miss-marie.jpeg",
+    prices:{Small:50,Medium:75,Large:110}
+  }
+];
+
+const whatsappNumber = "27718955079";
+const cart = {};
+
+// CREATE THE THREE PRODUCT CARDS
+
+function displayProducts() {
+
+  document.getElementById("products").innerHTML =
+    products.map(product => `
+
+      <article class="product-card">
+
+        <img
+          class="product-photo ${product.id === "coffee" ? "contain" : ""}"
+          src="${product.image}"
+          alt="${product.name}"
+        >
+
+        <div class="product-content">
+
+          <h3>${product.name}</h3>
+
+          <p>${product.description}</p>
+
+          <div class="prices">
+
+            ${Object.entries(product.prices).map(([size,price]) => {
+
+              const key = product.id + "-" + size;
+              const selected = cart[key] !== undefined;
+
+              return `
+
+                <button
+                  type="button"
+                  class="price-option ${selected ? "selected" : ""}"
+                  id="bar-${key}"
+                  onclick="toggleSize('${product.id}','${size}')"
+                  aria-pressed="${selected}"
+                >
+
+                  <span>${size}</span>
+                  <span class="size-price">R${price}</span>
+
+                </button>
+
+                <div
+                  class="quantity-row"
+                  id="quantity-row-${key}"
+                  style="display:${selected ? "flex" : "none"}"
+                >
+
+                  <label>Quantity</label>
+
+                  <button
+                    type="button"
+                    class="quantity-btn"
+                    onclick="changeQuantity(event,'${product.id}','${size}',-1)"
+                    aria-label="Decrease quantity"
+                  >−</button>
+
+                  <span
+                    class="quantity-value"
+                    id="quantity-${key}"
+                  >${selected ? cart[key] : 0}</span>
+
+                  <button
+                    type="button"
+                    class="quantity-btn"
+                    onclick="changeQuantity(event,'${product.id}','${size}',1)"
+                    aria-label="Increase quantity"
+                  >+</button>
+
+                </div>
+
+              `;
+
+            }).join("")}
+
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+}
+
+// SELECT OR DESELECT A PINK BAR
+
+function toggleSize(productId,size) {
+
+  const key = productId + "-" + size;
+
+  if(cart[key] !== undefined) {
+    delete cart[key];
+  } else {
+    cart[key] = 1;
+  }
+
+  updateProducts();
+  updateOrder();
+}
+
+// PLUS AND MINUS BUTTONS
+
+function changeQuantity(event,productId,size,change) {
+
+  event.stopPropagation();
+
+  const key = productId + "-" + size;
+
+  if(cart[key] === undefined) return;
+
+  const newQuantity = cart[key] + change;
+
+  if(newQuantity <= 0) {
+    delete cart[key];
+  } else if(newQuantity <= 99) {
+    cart[key] = newQuantity;
+  }
+
+  updateProducts();
+  updateOrder();
+}
+
+// REFRESH THE PRODUCT SELECTIONS
+
+function updateProducts() {
+
+  products.forEach(product => {
+
+    Object.keys(product.prices).forEach(size => {
+
+      const key = product.id + "-" + size;
+      const selected = cart[key] !== undefined;
+
+      const bar = document.getElementById("bar-" + key);
+      const row = document.getElementById("quantity-row-" + key);
+      const number = document.getElementById("quantity-" + key);
+
+      bar.classList.toggle("selected",selected);
+      bar.setAttribute("aria-pressed",String(selected));
+
+      row.style.display = selected ? "flex" : "none";
+
+      if(selected) {
+        number.textContent = cart[key];
+      }
+
+    });
+
+  });
+
+}
+
+// CALCULATE THE COMPLETE ORDER
+
+function getOrder() {
+
+  let items = [];
+  let total = 0;
+  let quantityTotal = 0;
+
+  products.forEach(product => {
+
+    Object.keys(product.prices).forEach(size => {
+
+      const key = product.id + "-" + size;
+      const quantity = cart[key] || 0;
+
+      if(quantity > 0) {
+
+        const price = product.prices[size];
+        const subtotal = price * quantity;
+
+        items.push({
+          name:product.name,
+          size:size,
+          quantity:quantity,
+          subtotal:subtotal
+        });
+
+        total += subtotal;
+        quantityTotal += quantity;
+
+      }
+
+    });
+
+  });
+
+  return {items,total,quantityTotal};
+}
+
+// DISPLAY ORDER SUMMARY AND TOTAL
+
+function updateOrder() {
+
+  const order = getOrder();
+
+  document.getElementById("order-total").textContent =
+    "R" + order.total.toFixed(2);
+
+  document.getElementById("whatsapp-button").disabled =
+    order.items.length === 0;
+
+  if(order.items.length === 0) {
+
+    document.getElementById("order-summary").innerHTML =
+      "Select your favourite fudge above!";
+
+    return;
+  }
+
+  document.getElementById("order-summary").innerHTML = `
+
+    ${order.items.map(item => `
+
+      <div class="summary-line">
+        <span>
+          ${item.quantity} × ${item.name} (${item.size})
+        </span>
+
+        <strong>R${item.subtotal.toFixed(2)}</strong>
+      </div>
+
+    `).join("")}
+
+    <p><strong>Total pieces: ${order.quantityTotal}</strong></p>
+
+  `;
+
+}
+
+// SEND ONE COMPLETE WHATSAPP ORDER
+
+function sendFudgeOrder() {
+
+  const order = getOrder();
+
+  if(order.items.length === 0) {
+    alert("Please select at least one fudge item.");
+    return;
+  }
+
+  let message = "Hi The Silk Spoon! ♡\n\n";
+  message += "I would like to place an order:\n\n";
+
+  order.items.forEach(item => {
+
+    message +=
+      item.name + " - " + item.size + "\n" +
+      "Quantity: " + item.quantity + "\n" +
+      "Subtotal: R" + item.subtotal + "\n\n";
+
+  });
+
+  message += "----------------------\n";
+  message += "Total pieces: " + order.quantityTotal + "\n";
+  message += "TOTAL: R" + order.total.toFixed(2) + "\n\n";
+  message += "Please confirm my order. Thank you! ♡";
+
+  const url =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url,"_blank");
+
+}
+
+// INITIALISE
+
+displayProducts();
+updateOrder();
+
 
 </body>
 </html>
