@@ -69,7 +69,7 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px 30px;
+      gap: 10px 25px;
       padding: 13px 16px;
       background: var(--brown);
       color: white;
@@ -393,6 +393,71 @@
       cursor: not-allowed;
     }
 
+    /* HOW TO PAY */
+
+    .payment-section {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .payment-card {
+      max-width: 600px;
+      margin: 25px auto 0;
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(73,48,34,.07);
+    }
+
+    .payment-card h3 {
+      color: var(--brown);
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 12px;
+    }
+
+    .payment-card > p {
+      line-height: 1.6;
+    }
+
+    .bank-details {
+      background: var(--blush);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: left;
+      margin: 22px 0;
+      font: 14px/1.8 Arial, sans-serif;
+    }
+
+    .bank-details p {
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .payment-note {
+      color: var(--brown);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 20px 0;
+    }
+
+    .payment-whatsapp {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 30px;
+      background: var(--pink);
+      color: var(--dark);
+      text-decoration: none;
+      font: bold 13px Arial, sans-serif;
+      transition: background .2s;
+    }
+
+    .payment-whatsapp:hover {
+      background: var(--pink-dark);
+      color: white;
+    }
+
     /* STORY */
 
     .story {
@@ -564,6 +629,10 @@
         gap: 10px 17px;
         font-size: 11px;
       }
+
+      .payment-card {
+        padding: 22px 17px;
+      }
     }
 
   </style>
@@ -574,6 +643,7 @@
   <!-- HEADER -->
 
   <header class="brand-header" id="home">
+
     <img
       class="brand-logo"
       src="Images/silk-spoon-logo.jpeg"
@@ -583,6 +653,7 @@
     <p class="brand-tagline">
       Whisked with elegance, baked to perfection
     </p>
+
   </header>
 
   <!-- NAVIGATION -->
@@ -590,6 +661,7 @@
   <nav aria-label="Main navigation">
     <a href="#home">HOME</a>
     <a href="#fudge">OUR FUDGE</a>
+    <a href="#payment">HOW TO PAY</a>
     <a href="#story">OUR STORY</a>
     <a href="#delivery">DELIVERY</a>
     <a href="#faqs">FAQS</a>
@@ -603,6 +675,7 @@
     <section class="hero">
 
       <div class="hero-copy">
+
         <div class="eyebrow">Proudly South African 🇿🇦</div>
 
         <h1>Little Blocks<br>of Yumminess</h1>
@@ -619,6 +692,7 @@
         <a class="button" href="#fudge">
           EXPLORE OUR FUDGE
         </a>
+
       </div>
 
       <img
@@ -672,6 +746,79 @@
         >
           ♡ ORDER ON WHATSAPP
         </button>
+
+      </div>
+
+    </section>
+
+    <!-- HOW TO PAY -->
+
+    <section class="payment-section" id="payment">
+
+      <div class="eyebrow">Easy payment</div>
+
+      <h2 class="section-heading">How to Pay ♡</h2>
+
+      <p class="section-intro">
+        Placed your order? Lovely! Here's how to complete your payment.
+      </p>
+
+      <div class="payment-card">
+
+        <h3>🏦 EFT Payment Details</h3>
+
+        <p>
+          Please use your name and surname as your payment reference.
+        </p>
+
+        <div class="bank-details">
+
+          <p>
+            <strong>Account Name:</strong>
+            YOUR ACCOUNT NAME
+          </p>
+
+          <p>
+            <strong>Bank:</strong>
+            YOUR BANK
+          </p>
+
+          <p>
+            <strong>Account Number:</strong>
+            YOUR ACCOUNT NUMBER
+          </p>
+
+          <p>
+            <strong>Account Type:</strong>
+            YOUR ACCOUNT TYPE
+          </p>
+
+          <p>
+            <strong>Branch Code:</strong>
+            YOUR BRANCH CODE
+          </p>
+
+          <p>
+            <strong>Payment Reference:</strong>
+            Your name and surname
+          </p>
+
+        </div>
+
+        <p class="payment-note">
+          Once you've made payment, please send your proof of payment
+          to us on WhatsApp. Your order will be confirmed once payment
+          has been received.
+        </p>
+
+        <a
+          class="payment-whatsapp"
+          href="https://wa.me/27718955079"
+          target="_blank"
+          rel="noopener"
+        >
+          ♡ SEND PROOF OF PAYMENT
+        </a>
 
       </div>
 
@@ -776,6 +923,16 @@
           </p>
         </details>
 
+        <details>
+          <summary>How do I pay for my order?</summary>
+          <p>
+            We accept EFT payments. Our banking details are displayed
+            in the How to Pay section and are also included in your
+            WhatsApp order message. Please send proof of payment
+            once payment has been made.
+          </p>
+        </details>
+
       </div>
 
     </section>
@@ -841,8 +998,10 @@
   <!-- FOOTER -->
 
   <footer>
+
     THE SILK SPOON |
     WHISKED WITH ELEGANCE, BAKED TO PERFECTION
+
     <br>
 
     <div class="footer-socials">
@@ -874,6 +1033,7 @@
     </div>
 
     © 2026 The Silk Spoon. Made with love. ♡
+
   </footer>
 
   <!-- ORDERING JAVASCRIPT -->
@@ -883,6 +1043,7 @@
     // PRODUCT INFORMATION AND PRICES
 
     const products = [
+
       {
         id: "coffee",
         name: "Coffee Fudge",
@@ -918,9 +1079,21 @@
           Large: 110
         }
       }
+
     ];
 
     const whatsappNumber = "27718955079";
+
+    // EFT PAYMENT DETAILS
+    // Replace these placeholders with your real banking details.
+
+    const paymentDetails = {
+      accountName: "YOUR ACCOUNT NAME",
+      bank: "YOUR BANK",
+      accountNumber: "YOUR ACCOUNT NUMBER",
+      accountType: "YOUR ACCOUNT TYPE",
+      branchCode: "YOUR BRANCH CODE"
+    };
 
     // SHOPPING CART
 
@@ -1191,7 +1364,7 @@
 
     }
 
-    // SEND ONE COMPLETE WHATSAPP ORDER
+    // SEND ONE COMPLETE WHATSAPP ORDER WITH EFT DETAILS
 
     function sendFudgeOrder() {
 
@@ -1226,8 +1399,36 @@
       message +=
         "TOTAL: R" + order.total.toFixed(2) + "\n\n";
 
+      message += "----------------------\n";
+
+      message += "♡ EFT PAYMENT DETAILS ♡\n\n";
+
       message +=
-        "Please confirm my order. Thank you! ♡";
+        "Account Name: " + paymentDetails.accountName + "\n";
+
+      message +=
+        "Bank: " + paymentDetails.bank + "\n";
+
+      message +=
+        "Account Number: " + paymentDetails.accountNumber + "\n";
+
+      message +=
+        "Account Type: " + paymentDetails.accountType + "\n";
+
+      message +=
+        "Branch Code: " + paymentDetails.branchCode + "\n\n";
+
+      message +=
+        "Payment Reference: Your name and surname\n\n";
+
+      message +=
+        "Please send your proof of payment on WhatsApp once payment has been made.\n\n";
+
+      message +=
+        "Your order will be confirmed once payment has been received.\n\n";
+
+      message +=
+        "Thank you for supporting The Silk Spoon! 🇿🇦♡";
 
       const whatsappURL =
         "https://wa.me/" + whatsappNumber +
