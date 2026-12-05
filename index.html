@@ -483,60 +483,35 @@
       >
     </section>
 
-    <section id="fudge">
-      <h2 class="section-heading">Our Fudge Collection</h2>
-      <p class="section-intro">
-        Three delicious favourites, lovingly made for those moments
-        when only something sweet will do.
-      </p>
+    
+<section id="fudge">
+  <h2 class="section-heading">Our Fudge Collection</h2>
+  <p class="section-intro">
+    Three delicious favourites, lovingly made for those moments
+    when only something sweet will do.
+  </p>
 
-      <div class="products">
+  <div class="products" id="products"></div>
 
-        <!-- FIRST: COFFEE FUDGE -->
+  <div class="custom-total" style="max-width:600px;margin:35px auto 0;">
+    <h3>Your Order ♡</h3>
+    <div id="order-summary">
+      Select your favourite fudge above!
+    </div>
+    <strong id="order-total">R0.00</strong>
 
-        <article class="product-card">
-          <img
-            class="product-photo contain"
-            src="Images/coffee-fudge.jpeg"
-            alt="Coffee Fudge"
-          >
-
-          <div class="product-content">
-            <h3>Coffee Fudge</h3>
-            <p>
-              A delicious coffee-inspired treat for your sweet cravings.
-            </p>
-
-            <div class="prices">
-              <div class="price-row">
-                <span>Small</span><strong>R45</strong>
-              </div>
-              <div class="price-row">
-                <span>Medium</span><strong>R70</strong>
-              </div>
-              <div class="price-row">
-                <span>Large</span><strong>R105</strong>
-              </div>
-            </div>
-
-           <div class="order-controls" data-product="Coffee Fudge">
-
-  <label>Choose your size</label>
-  <select class="size">
-    <option value="45">Small - R45</option>
-    <option value="70">Medium - R70</option>
-    <option value="105">Large - R105</option>
-  </select>
-
-  <label>Quantity</label>
-  <input class="quantity" type="number" min="1" step="1" value="1">
-
-  <div class="order-total">
-    Total: <strong class="total">R45</strong>
+    <button
+      type="button"
+      class="custom-order-button"
+      onclick="sendFudgeOrder()"
+      id="whatsapp-button"
+      disabled
+    >
+      ♡ ORDER ON WHATSAPP
+    </button>
   </div>
+</section>
 
-  <a class="button whatsapp-order" href="#" target="_blank" rel="noopener">
-    ORDER ON WHATSAPP
   </a>
 
 </div>
