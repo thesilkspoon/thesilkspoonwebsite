@@ -519,14 +519,27 @@
               </div>
             </div>
 
-            <a
-              class="button"
-              href="https://wa.me/27718955079?text=Hi%20The%20Silk%20Spoon!%20I%27d%20like%20to%20order%20Coffee%20Fudge."
-              target="_blank"
-              rel="noopener"
-            >
-              ORDER COFFEE
-            </a>
+           <div class="order-controls" data-product="Coffee Fudge">
+
+  <label>Choose your size</label>
+  <select class="size">
+    <option value="45">Small - R45</option>
+    <option value="70">Medium - R70</option>
+    <option value="105">Large - R105</option>
+  </select>
+
+  <label>Quantity</label>
+  <input class="quantity" type="number" min="1" step="1" value="1">
+
+  <div class="order-total">
+    Total: <strong class="total">R45</strong>
+  </div>
+
+  <a class="button whatsapp-order" href="#" target="_blank" rel="noopener">
+    ORDER ON WHATSAPP
+  </a>
+
+</div>
           </div>
         </article>
 
