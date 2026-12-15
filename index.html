@@ -2180,6 +2180,7 @@ function updateOrder() {
 
 }
 
+
 /* =================================
    WHATSAPP CHECKOUT
 ================================= */
@@ -2189,39 +2190,79 @@ function sendFudgeOrder() {
   const order = getOrder();
 
   if (!order.items.length) {
-
     alert("Please select at least one fudge item first!");
-
     return;
-
   }
 
-  let message = "Hi The Silk Spoon! ♡\n\n";
+  let message = "THE SILK SPOON 🎀\n";
+  message += "Handmade with love 🤎\n\n";
 
-  message += "I would like to place an order:\n\n";
+  message += "♡ IMPORTANT ORDER NOTE ♡\n\n";
+
+  message +=
+    "Before sending your order, please remember to " +
+    "complete the details in the section marked " +
+    "'A FEW LITTLE DETAILS NEEDED FROM YOU' below. " +
+    "We need these details to arrange your order. 💌\n\n";
+
+  message += "------------------------------\n\n";
+
+  message +=
+    "Hi! I'd love to place an order with The Silk Spoon!\n\n";
+
+  message += "♡ MY LITTLE FUDGE ORDER 🍫\n\n";
 
   order.items.forEach(item => {
 
     message +=
-      item.name + " - " + item.size + "\n";
+      "• " + item.name + " - " + item.size +
+      " × " + item.quantity + "\n";
 
     message +=
-      "Quantity: " + item.quantity + "\n";
-
-    message +=
-      "Subtotal: R" + item.subtotal.toFixed(2) + "\n\n";
+      "  Subtotal: R" + item.subtotal.toFixed(2) + "\n\n";
 
   });
 
-  message += "----------------------\n";
+  message += "------------------------------\n";
 
   message +=
     "Total pieces: " + order.quantityTotal + "\n";
 
   message +=
-    "TOTAL: R" + order.total.toFixed(2) + "\n\n";
+    "ORDER TOTAL: R" + order.total.toFixed(2) + "\n\n";
 
-  message += "----------------------\n";
+  message += "------------------------------\n\n";
+
+  message += "♡ A FEW LITTLE DETAILS NEEDED FROM YOU 💌\n\n";
+
+  message +=
+    "Please fill in each section before sending your order:\n\n";
+
+  message += "1. YOUR NAME\n";
+  message += "   __________________________________\n\n";
+
+  message += "2. PREFERRED DELIVERY OR COLLECTION DATE\n";
+  message += "   __________________________________\n\n";
+
+  message += "3. DELIVERY OR COLLECTION?\n";
+  message += "   __________________________________\n\n";
+
+  message += "4. GIFT MESSAGE (IF APPLICABLE)\n";
+  message += "   __________________________________\n\n";
+
+  message += "♡ Please don't forget to complete these details! ♡\n\n";
+
+  message += "------------------------------\n\n";
+
+  message += "♡ DELIVERY & COLLECTION 🚗\n\n";
+
+  message +=
+    "We offer delivery, or we can arrange collection " +
+    "at an agreed-upon spot that suits us both. 🤎\n\n";
+
+  message += "------------------------------\n\n";
+
+  /* EXISTING EFT PAYMENT MESSAGE - UNCHANGED */
 
   message += "♡ EFT PAYMENT DETAILS ♡\n\n";
 
@@ -2249,16 +2290,23 @@ function sendFudgeOrder() {
   message +=
     "Your order will be confirmed once payment has been received.\n\n";
 
+  message += "------------------------------\n\n";
+
   message +=
-    "Thank you for supporting The Silk Spoon! 🇿🇦♡";
+    "Thank you for supporting our little handmade fudge business! 🇿🇦\n\n";
+
+  message +=
+    "The Silk Spoon – a little sweetness in every bite. 🎀🤎";
 
   const url =
     "https://wa.me/" + whatsappNumber +
     "?text=" + encodeURIComponent(message);
 
-  window.open(url,"_blank");
+  window.open(url, "_blank");
 
 }
+
+
 
 /* =================================
    CUSTOMER REVIEWS
