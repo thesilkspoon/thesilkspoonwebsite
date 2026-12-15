@@ -2,681 +2,663 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Locally made South African handmade fudge from The Silk Spoon.">
-  <title>The Silk Spoon | Handmade Fudge</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Locally made South African handmade fudge from The Silk Spoon.">
+<title>The Silk Spoon | Handmade Fudge</title>
 
-  <style>
-    :root {
-      --brown: #8A502F;
-      --dark: #493022;
-      --peach: #FDDCCE;
-      --cream: #FFF9F5;
-      --blush: #F8E9E1;
-      --line: #E9CFC1;
-      --pink: #EFA6C5;
-      --pink-dark: #D77DA8;
-    }
+<style>
+:root {
+  --brown:#8A502F;
+  --dark:#493022;
+  --peach:#FDDCCE;
+  --cream:#FFF9F5;
+  --blush:#F8E9E1;
+  --line:#E9CFC1;
+  --pink:#EFA6C5;
+  --pink-dark:#D77DA8;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+* { box-sizing:border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+html { scroll-behavior:smooth; }
 
-    body {
-      margin: 0;
-      color: var(--dark);
-      background: var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
-    }
+body {
+  margin:0;
+  color:var(--dark);
+  background:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+}
 
-    a {
-      color: inherit;
-    }
+a { color:inherit; }
 
-    /* HEADER */
+.brand-header {
+  text-align:center;
+  padding:18px 16px 14px;
+  background:var(--peach);
+}
 
-    .brand-header {
-      text-align: center;
-      padding: 18px 16px 14px;
-      background: var(--peach);
-    }
+.brand-logo {
+  display:block;
+  width:min(230px,65vw);
+  max-height:190px;
+  object-fit:contain;
+  margin:0 auto 5px;
+  mix-blend-mode:multiply;
+}
 
-    .brand-logo {
-      display: block;
-      width: min(230px, 65vw);
-      max-height: 190px;
-      object-fit: contain;
-      margin: 0 auto 5px;
-      mix-blend-mode: multiply;
-    }
+.brand-tagline {
+  margin:0;
+  font:11px/1.5 Arial,sans-serif;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--brown);
+}
 
-    .brand-tagline {
-      margin: 0;
-      font: 11px/1.5 Arial, sans-serif;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--brown);
-    }
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px 22px;
+  padding:14px;
+  background:var(--brown);
+  color:white;
+  font:12px Arial,sans-serif;
+  letter-spacing:.7px;
+}
 
-    /* NAVIGATION */
+nav a { text-decoration:none; }
+nav a:hover { text-decoration:underline; }
 
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 25px;
-      padding: 13px 16px;
-      background: var(--brown);
-      color: white;
-      font: 12px Arial, sans-serif;
-      letter-spacing: .7px;
-    }
-
-    nav a {
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    /* HERO */
-
-    .hero {
-  min-height: 430px;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  padding: 55px max(7vw, 22px);
+.hero {
+  min-height:430px;
+  display:flex;
+  align-items:center;
+  padding:55px max(7vw,22px);
   background:
-    linear-gradient(
-      90deg,
-      rgba(253,220,206,.82),
-      rgba(253,220,206,.35)
-    ),
+    linear-gradient(90deg,rgba(253,220,206,.82),
+    rgba(253,220,206,.35)),
     url("Images/hero1.png") center/cover no-repeat;
 }
 
-.hero-copy {
-  max-width: 480px;
+.hero-copy { max-width:480px; }
+
+.eyebrow {
+  color:var(--brown);
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
-    }
-
-    .eyebrow {
-      color: var(--brown);
-      font: 11px Arial, sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 12px 0;
-      color: var(--brown);
-      font-size: clamp(38px, 5vw, 60px);
-      line-height: 1.04;
-      font-style: italic;
-      font-weight: normal;
-    }
-
-    .hero-copy p {
-      font-size: 18px;
-      line-height: 1.5;
-    }
-
-    .hero-image {
-      width: 100%;
-      max-height: 290px;
-      object-fit: contain;
-      border-radius: 12px;
-      filter: drop-shadow(0 12px 15px rgba(73,48,34,.18));
-    }
-
-    /* BUTTONS */
-
-    .button {
-      display: inline-block;
-      padding: 12px 23px;
-      border-radius: 30px;
-      background: var(--brown);
-      color: white;
-      text-decoration: none;
-      font: 12px Arial, sans-serif;
-      letter-spacing: .7px;
-      transition: transform .2s, background .2s;
-    }
-
-    .button:hover {
-      background: var(--dark);
-      transform: translateY(-2px);
-    }
-
-    section {
-      padding: 48px 6vw;
-    }
-
-    /* SECTION HEADINGS */
-
-    .section-heading {
-      text-align: center;
-      margin: 0 0 10px;
-      font-size: 34px;
-      color: var(--brown);
-    }
-
-    .section-intro {
-      text-align: center;
-      margin: 0 auto 28px;
-      max-width: 720px;
-      line-height: 1.6;
-    }
-
-    /* PRODUCT COLLECTION */
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      max-width: 1120px;
-      margin: 0 auto;
-      align-items: stretch;
-    }
-
-    .product-card {
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      box-shadow: 0 5px 15px rgba(73,48,34,.06);
-      text-align: center;
-    }
-
-    .product-photo {
-      width: 100%;
-      height: 220px;
-      display: block;
-      object-fit: cover;
-      background: var(--blush);
-    }
-
-    .product-photo.contain {
-      object-fit: contain;
-      padding: 8px;
-    }
-
-    .product-content {
-      padding: 17px 18px 20px;
-    }
-
-    .product-content h3 {
-      margin: 0 0 7px;
-      font-size: 24px;
-    }
-
-    .product-content p {
-      min-height: 42px;
-      margin: 0 0 14px;
-      line-height: 1.45;
-      font-size: 14px;
-    }
-
-    .prices {
-      margin: 0;
-      font: 14px Arial, sans-serif;
-    }
-
-    /* CLICKABLE PINK SIZE BARS */
-
-    .price-option {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 10px;
-      margin: 4px 0;
-      border: 2px solid transparent;
-      border-radius: 5px;
-      background: var(--blush);
-      color: var(--dark);
-      font: 14px Arial, sans-serif;
-      cursor: pointer;
-      text-align: left;
-      transition: background .2s, border .2s;
-    }
-
-    .price-option:hover {
-      background: var(--peach);
-    }
-
-    .price-option.selected {
-      background: var(--peach);
-      border-color: var(--brown);
-      font-weight: bold;
-    }
-
-    .size-price {
-      font-weight: bold;
-    }
-
-    /* QUANTITY PLUS AND MINUS */
-
-    .quantity-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 9px;
-      margin: 7px 0 10px;
-      padding: 3px 2px;
-    }
-
-    .quantity-row label {
-      font: 12px Arial, sans-serif;
-      color: var(--dark);
-      margin-right: auto;
-    }
-
-    .quantity-btn {
-      width: 32px;
-      height: 32px;
-      border: none;
-      border-radius: 50%;
-      background: var(--pink);
-      color: white;
-      font-size: 21px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background .2s, transform .2s;
-    }
-
-    .quantity-btn:hover {
-      background: var(--pink-dark);
-      transform: scale(1.05);
-    }
-
-    .quantity-value {
-      min-width: 22px;
-      text-align: center;
-      font: bold 15px Arial, sans-serif;
-    }
-
-    /* ORDER SUMMARY */
-
-    .order-box {
-      max-width: 650px;
-      margin: 40px auto 0;
-      padding: 25px 22px;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(73,48,34,.07);
-      text-align: center;
-    }
-
-    .order-box h3 {
-      color: var(--brown);
-      font-size: 26px;
-      font-weight: normal;
-      font-style: italic;
-      margin: 0 0 15px;
-    }
-
-    #order-summary {
-      text-align: left;
-      font: 14px/1.7 Arial, sans-serif;
-      margin: 15px 0;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      padding: 9px 0;
-    }
-
-    .summary-line strong {
-      white-space: nowrap;
-    }
-
-    .order-piece-count {
-      text-align: right;
-      font: bold 13px Arial, sans-serif;
-      margin-top: 15px;
-    }
-
-    .order-total-box {
-      margin-top: 18px;
-      padding: 17px;
-      background: var(--peach);
-      border-radius: 10px;
-    }
-
-    .order-total-box span {
-      display: block;
-      font-size: 14px;
-    }
-
-    #order-total {
-      display: block;
-      margin-top: 5px;
-      color: var(--brown);
-      font-size: 30px;
-    }
-
-    .custom-order-button {
-      display: block;
-      width: 100%;
-      margin-top: 18px;
-      padding: 15px;
-      border: 0;
-      border-radius: 30px;
-      background: var(--brown);
-      color: white;
-      font: 13px Arial, sans-serif;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background .2s;
-    }
-
-    .custom-order-button:hover:not(:disabled) {
-      background: var(--dark);
-    }
-
-    .custom-order-button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    /* HOW TO PAY */
-
-    .payment-section {
-      background: var(--cream);
-      text-align: center;
-    }
-
-    .payment-card {
-      max-width: 600px;
-      margin: 25px auto 0;
-      padding: 30px;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: 0 8px 25px rgba(73,48,34,.07);
-    }
-
-    .payment-card h3 {
-      color: var(--brown);
-      font-size: 25px;
-      font-weight: normal;
-      margin: 0 0 12px;
-    }
-
-    .payment-card > p {
-      line-height: 1.6;
-    }
-
-    .bank-details {
-      background: var(--blush);
-      padding: 20px;
-      border-radius: 12px;
-      text-align: left;
-      margin: 22px 0;
-      font: 14px/1.8 Arial, sans-serif;
-    }
-
-    .bank-details p {
-      margin: 5px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .payment-note {
-      color: var(--brown);
-      font-size: 14px;
-      line-height: 1.7;
-      margin: 20px 0;
-    }
-
-    .payment-whatsapp {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 30px;
-      background: var(--pink);
-      color: var(--dark);
-      text-decoration: none;
-      font: bold 13px Arial, sans-serif;
-      transition: background .2s;
-    }
-
-    .payment-whatsapp:hover {
-      background: var(--pink-dark);
-      color: white;
-    }
-
-    /* STORY */
-
-    .story {
-      background: var(--peach);
-      text-align: center;
-      padding: 40px 22px;
-    }
-
-    .story p {
-      max-width: 760px;
-      margin: 15px auto 0;
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    /* SERVICES */
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    .service {
-      text-align: center;
-      padding: 10px 15px;
-    }
-
-    .service .symbol {
-      font-size: 32px;
-      color: var(--brown);
-    }
-
-    .service h3 {
-      margin: 8px 0;
-      font-size: 22px;
-    }
-
-    .service p {
-      margin: 0;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    /* FAQ */
-
-    .faq {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    details {
-      margin: 9px 0;
-      padding: 13px 17px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #fffaf7;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    details p {
-      margin: 10px 0 0;
-      line-height: 1.6;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      text-align: center;
-      background: var(--peach);
-      border-radius: 45px 45px 0 0;
-      padding: 42px 20px;
-    }
-
-    .contact h2 {
-      margin: 0 0 10px;
-      color: var(--brown);
-      font-size: 38px;
-      font-style: italic;
-    }
-
-    .contact-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 22px 0;
-    }
-
-    .button.outline {
-      background: transparent;
-      color: var(--brown);
-      border: 1px solid var(--brown);
-    }
-
-    .button.outline:hover {
-      background: var(--brown);
-      color: white;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 20px;
-      background: var(--brown);
-      color: var(--cream);
-      text-align: center;
-      font: 11px/1.8 Arial, sans-serif;
-      letter-spacing: .7px;
-    }
-
-    .footer-socials {
-      margin: 12px 0;
-    }
-
-    .footer-socials a {
-      display: inline-block;
-      color: white;
-      text-decoration: none;
-      margin: 0 9px;
-    }
-
-    .footer-socials a:hover {
-      text-decoration: underline;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 35px 22px;
-      }
-
-      .hero-copy {
-        margin: auto;
-      }
-
-      .hero-image {
-        max-height: 230px;
-      }
-
-      .products {
-        grid-template-columns: 1fr;
-        max-width: 430px;
-      }
-
-      .product-photo {
-        height: 240px;
-      }
-
-      .services {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      section {
-        padding: 38px 20px;
-      }
-
-      nav {
-        gap: 10px 17px;
-        font-size: 11px;
-      }
-
-      .payment-card {
-        padding: 22px 17px;
-      }
-    }
-
-  </style>
+
+h1 {
+  margin:12px 0;
+  color:var(--brown);
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.04;
+  font-style:italic;
+  font-weight:normal;
+}
+
+.hero-copy p { font-size:18px; line-height:1.5; }
+
+.button {
+  display:inline-block;
+  padding:12px 23px;
+  border-radius:30px;
+  background:var(--brown);
+  color:white;
+  text-decoration:none;
+  font:12px Arial,sans-serif;
+  letter-spacing:.7px;
+  transition:.2s;
+  border:0;
+  cursor:pointer;
+}
+
+.button:hover {
+  background:var(--dark);
+  transform:translateY(-2px);
+}
+
+section { padding:48px 6vw; }
+
+.section-heading {
+  text-align:center;
+  margin:0 0 10px;
+  font-size:34px;
+  color:var(--brown);
+}
+
+.section-intro {
+  text-align:center;
+  margin:0 auto 28px;
+  max-width:720px;
+  line-height:1.6;
+}
+
+/* PRODUCTS */
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  max-width:1120px;
+  margin:auto;
+}
+
+.product-card {
+  overflow:hidden;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  box-shadow:0 5px 15px rgba(73,48,34,.06);
+  text-align:center;
+}
+
+.product-photo {
+  width:100%;
+  height:220px;
+  display:block;
+  object-fit:cover;
+  background:var(--blush);
+}
+
+.product-photo.contain {
+  object-fit:contain;
+  padding:8px;
+}
+
+.product-content { padding:17px 18px 20px; }
+.product-content h3 { margin:0 0 7px; font-size:24px; }
+.product-content p { min-height:42px; font-size:14px; line-height:1.45; }
+
+.price-option {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 10px;
+  margin:4px 0;
+  border:2px solid transparent;
+  border-radius:5px;
+  background:var(--blush);
+  color:var(--dark);
+  font:14px Arial,sans-serif;
+  cursor:pointer;
+  text-align:left;
+}
+
+.price-option:hover { background:var(--peach); }
+
+.price-option.selected {
+  background:var(--peach);
+  border-color:var(--brown);
+  font-weight:bold;
+}
+
+.size-price { font-weight:bold; }
+
+.quantity-row {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  margin:7px 0 10px;
+  padding:3px 2px;
+}
+
+.quantity-row label {
+  font:12px Arial,sans-serif;
+  margin-right:auto;
+}
+
+.quantity-btn {
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:var(--pink);
+  color:white;
+  font-size:21px;
+  cursor:pointer;
+}
+
+.quantity-btn:hover { background:var(--pink-dark); }
+
+.quantity-value {
+  min-width:22px;
+  text-align:center;
+  font:bold 15px Arial,sans-serif;
+}
+
+/* ORDER SUMMARY */
+
+.order-box {
+  max-width:650px;
+  margin:40px auto 0;
+  padding:25px 22px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(73,48,34,.07);
+  text-align:center;
+}
+
+.order-box h3 {
+  color:var(--brown);
+  font-size:26px;
+  font-weight:normal;
+  font-style:italic;
+}
+
+#order-summary {
+  text-align:left;
+  font:14px/1.7 Arial,sans-serif;
+  margin:15px 0;
+}
+
+.summary-line {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding:9px 0;
+}
+
+.summary-line strong { white-space:nowrap; }
+
+.order-piece-count {
+  text-align:right;
+  font:bold 13px Arial,sans-serif;
+  margin-top:15px;
+}
+
+.order-total-box {
+  margin-top:18px;
+  padding:17px;
+  background:var(--peach);
+  border-radius:10px;
+}
+
+.order-total-box span { display:block; font-size:14px; }
+
+#order-total {
+  display:block;
+  margin-top:5px;
+  color:var(--brown);
+  font-size:30px;
+}
+
+.custom-order-button {
+  display:block;
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:0;
+  border-radius:30px;
+  background:var(--brown);
+  color:white;
+  font:13px Arial,sans-serif;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+.custom-order-button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* CUSTOMER REVIEWS */
+
+.reviews-section {
+  background:var(--blush);
+  text-align:center;
+}
+
+.review-rating-overview {
+  margin:22px auto 30px;
+  padding:20px;
+  max-width:300px;
+  background:white;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+.average-rating {
+  color:var(--brown);
+  font-size:38px;
+  font-weight:bold;
+}
+
+.stars {
+  color:#D9A34A;
+  letter-spacing:3px;
+  font-size:19px;
+}
+
+.reviews-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  max-width:1050px;
+  margin:0 auto 35px;
+}
+
+.review-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  text-align:left;
+  box-shadow:0 5px 15px rgba(73,48,34,.05);
+}
+
+.review-card .stars { font-size:16px; }
+
+.review-card h3 {
+  margin:12px 0 7px;
+  color:var(--brown);
+  font-size:20px;
+}
+
+.review-card p {
+  font:14px/1.7 Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+
+.review-date {
+  color:#927C70;
+  font:11px Arial,sans-serif;
+}
+
+.review-form {
+  max-width:600px;
+  margin:35px auto 0;
+  padding:28px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(73,48,34,.06);
+  text-align:left;
+}
+
+.review-form h3 {
+  text-align:center;
+  font-size:25px;
+  color:var(--brown);
+  font-weight:normal;
+  margin-top:0;
+}
+
+.review-form label {
+  display:block;
+  margin:15px 0 7px;
+  font:bold 13px Arial,sans-serif;
+}
+
+.review-form input,
+.review-form textarea,
+.review-form select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#FFFCFA;
+  color:var(--dark);
+  font:14px Arial,sans-serif;
+}
+
+.review-form textarea {
+  min-height:110px;
+  resize:vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus,
+.review-form select:focus {
+  outline:2px solid var(--pink);
+}
+
+.review-submit {
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border:0;
+  border-radius:30px;
+  background:var(--brown);
+  color:white;
+  font:13px Arial,sans-serif;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+.review-submit:hover { background:var(--dark); }
+
+.review-message {
+  text-align:center;
+  font:13px/1.6 Arial,sans-serif;
+  margin-top:15px;
+  color:var(--brown);
+}
+
+.empty-reviews {
+  grid-column:1/-1;
+  text-align:center;
+  padding:25px;
+  color:var(--brown);
+}
+
+/* PAYMENT */
+
+.payment-section { text-align:center; }
+
+.payment-card {
+  max-width:600px;
+  margin:25px auto 0;
+  padding:30px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 8px 25px rgba(73,48,34,.07);
+}
+
+.payment-card h3 {
+  color:var(--brown);
+  font-size:25px;
+  font-weight:normal;
+}
+
+.payment-card > p { line-height:1.6; }
+
+.bank-details {
+  background:var(--blush);
+  padding:20px;
+  border-radius:12px;
+  text-align:left;
+  margin:22px 0;
+  font:14px/1.8 Arial,sans-serif;
+}
+
+.bank-details p { margin:5px 0; overflow-wrap:anywhere; }
+
+.payment-note {
+  color:var(--brown);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.payment-whatsapp {
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:30px;
+  background:var(--pink);
+  color:var(--dark);
+  text-decoration:none;
+  font:bold 13px Arial,sans-serif;
+}
+
+/* STORY */
+
+.story {
+  background:var(--peach);
+  text-align:center;
+  padding:40px 22px;
+}
+
+.story p {
+  max-width:760px;
+  margin:15px auto 0;
+  line-height:1.8;
+  font-size:16px;
+}
+
+/* SERVICES */
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  max-width:1050px;
+  margin:auto;
+}
+
+.service { text-align:center; padding:10px 15px; }
+.service .symbol { font-size:32px; color:var(--brown); }
+.service h3 { font-size:22px; }
+.service p { line-height:1.6; font-size:14px; }
+
+/* FAQ */
+
+.faq { max-width:800px; margin:auto; }
+
+details {
+  margin:9px 0;
+  padding:13px 17px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fffaf7;
+}
+
+summary { cursor:pointer; font-weight:bold; }
+details p { line-height:1.6; }
+
+/* CONTACT */
+
+.contact {
+  text-align:center;
+  background:var(--peach);
+  border-radius:45px 45px 0 0;
+  padding:42px 20px;
+}
+
+.contact h2 {
+  margin:0 0 10px;
+  color:var(--brown);
+  font-size:38px;
+  font-style:italic;
+}
+
+.contact-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:22px 0;
+}
+
+.button.outline {
+  background:transparent;
+  color:var(--brown);
+  border:1px solid var(--brown);
+}
+
+.button.outline:hover {
+  background:var(--brown);
+  color:white;
+}
+
+/* FOOTER */
+
+footer {
+  padding:20px;
+  background:var(--brown);
+  color:var(--cream);
+  text-align:center;
+  font:11px/1.8 Arial,sans-serif;
+  letter-spacing:.7px;
+}
+
+.footer-socials { margin:12px 0; }
+
+.footer-socials a {
+  display:inline-block;
+  color:white;
+  text-decoration:none;
+  margin:0 9px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+  .hero {
+    text-align:center;
+    padding:35px 22px;
+    justify-content:center;
+  }
+
+  .products,
+  .reviews-grid {
+    grid-template-columns:1fr;
+    max-width:430px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .product-photo { height:240px; }
+
+  .services {
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+
+  section { padding:38px 20px; }
+
+  nav { gap:10px 15px; font-size:11px; }
+
+  .payment-card,
+  .review-form { padding:22px 17px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<header class="brand-header" id="home">
+  <img class="brand-logo"
+       src="Images/silk-spoon-logo.jpeg"
+       alt="The Silk Spoon logo">
+  <p class="brand-tagline">
+    Whisked with elegance, baked to perfection
+  </p>
+</header>
 
-  <header class="brand-header" id="home">
+<nav aria-label="Main navigation">
+  <a href="#home">HOME</a>
+  <a href="#fudge">OUR FUDGE</a>
+  <a href="#reviews">REVIEWS</a>
+  <a href="#payment">HOW TO PAY</a>
+  <a href="#story">OUR STORY</a>
+  <a href="#delivery">DELIVERY</a>
+  <a href="#faqs">FAQS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
 
-    <img
-      class="brand-logo"
-      src="Images/silk-spoon-logo.jpeg"
-      alt="The Silk Spoon logo"
-    >
+<main>
 
-    <p class="brand-tagline">
-      Whisked with elegance, baked to perfection
-    </p>
-
-  </header>
-
-  <!-- NAVIGATION -->
-
-  <nav aria-label="Main navigation">
-    <a href="#home">HOME</a>
-    <a href="#fudge">OUR FUDGE</a>
-    <a href="#payment">HOW TO PAY</a>
-    <a href="#story">OUR STORY</a>
-    <a href="#delivery">DELIVERY</a>
-    <a href="#faqs">FAQS</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
-
-  <main>
-
-    <!-- HERO -->
 <!-- HERO -->
 
 <section class="hero">
-
   <div class="hero-copy">
-
     <div class="eyebrow">Proudly South African 🇿🇦</div>
 
     <h1>Little Blocks<br>of Yumminess</h1>
@@ -686,761 +668,765 @@
       with a little bit of magic.
     </p>
 
-    <p>
-      <em>Whisked with elegance, baked to perfection.</em>
-    </p>
+    <p><em>Whisked with elegance, baked to perfection.</em></p>
 
-    <a class="button" href="#fudge">
-      EXPLORE OUR FUDGE
-    </a>
-
+    <a class="button" href="#fudge">EXPLORE OUR FUDGE</a>
   </div>
-
 </section>
-    
 
-    <!-- FUDGE COLLECTION -->
+<!-- FUDGE COLLECTION -->
 
-    <section id="fudge">
+<section id="fudge">
+  <h2 class="section-heading">Our Fudge Collection</h2>
 
-      <h2 class="section-heading">
-        Our Fudge Collection
-      </h2>
+  <p class="section-intro">
+    Three delicious favourites, lovingly made for those moments
+    when only something sweet will do.
+  </p>
 
-      <p class="section-intro">
-        Three delicious favourites, lovingly made for those moments
-        when only something sweet will do.
-      </p>
+  <div class="products" id="products"></div>
 
-      <div class="products" id="products"></div>
+  <div class="order-box">
+    <h3>Your Order ♡</h3>
 
-      <!-- COMPLETE ORDER SUMMARY -->
-
-      <div class="order-box">
-
-        <h3>Your Order ♡</h3>
-
-        <div id="order-summary">
-          Select your favourite fudge above!
-        </div>
-
-        <div class="order-total-box">
-          <span>Your estimated order total</span>
-          <strong id="order-total">R0.00</strong>
-        </div>
-
-        <div class="order-piece-count" id="order-pieces">
-          Total pieces: 0
-        </div>
-
-        <button
-          type="button"
-          class="custom-order-button"
-          id="whatsapp-button"
-          onclick="sendFudgeOrder()"
-          disabled
-        >
-          ♡ ORDER ON WHATSAPP
-        </button>
-
-      </div>
-
-    </section>
-
-    <!-- HOW TO PAY -->
-
-    <section class="payment-section" id="payment">
-
-      <div class="eyebrow">Easy payment</div>
-
-      <h2 class="section-heading">How to Pay ♡</h2>
-
-      <p class="section-intro">
-        Placed your order? Lovely! Here's how to complete your payment.
-      </p>
-
-      <div class="payment-card">
-
-        <h3>🏦 EFT Payment Details</h3>
-
-        <p>
-          Please use your name and surname as your payment reference.
-        </p>
-
-        <div class="bank-details">
-
-          <p>
-            <strong>Account Name:</strong>
-            YOUR ACCOUNT NAME
-          </p>
-
-          <p>
-            <strong>Bank:</strong>
-            YOUR BANK
-          </p>
-
-          <p>
-            <strong>Account Number:</strong>
-            YOUR ACCOUNT NUMBER
-          </p>
-
-          <p>
-            <strong>Account Type:</strong>
-            YOUR ACCOUNT TYPE
-          </p>
-
-          <p>
-            <strong>Branch Code:</strong>
-            YOUR BRANCH CODE
-          </p>
-
-          <p>
-            <strong>Payment Reference:</strong>
-            Your name and surname
-          </p>
-
-        </div>
-
-        <p class="payment-note">
-          Once you've made payment, please send your proof of payment
-          to us on WhatsApp. Your order will be confirmed once payment
-          has been received.
-        </p>
-
-        <a
-          class="payment-whatsapp"
-          href="https://wa.me/27718955079"
-          target="_blank"
-          rel="noopener"
-        >
-          ♡ SEND PROOF OF PAYMENT
-        </a>
-
-      </div>
-
-    </section>
-
-    <!-- OUR STORY -->
-
-    <section class="story" id="story">
-
-      <div class="eyebrow">A little about us</div>
-
-      <h2 class="section-heading">
-        A Little About Us
-      </h2>
-
-      <p>
-        Hi, I am just a girl who likes to make fudge.
-        Fudge that will change your world.
-        Fudge like your Ouma used to make.
-        Fudge that will melt in your mouth.
-        Why are you still reading? Go buy my fudge (please)..
-      </p>
-
-    </section>
-
-    <!-- DELIVERY AND SERVICES -->
-
-    <section id="delivery">
-
-      <div class="services">
-
-        <div class="service">
-          <div class="symbol" aria-hidden="true">♧</div>
-          <h3>Delivery</h3>
-          <p>
-            Delivery is available. Contact us on WhatsApp
-            to arrange your order and confirm delivery details.
-          </p>
-        </div>
-
-        <div class="service">
-          <div class="symbol" aria-hidden="true">♧</div>
-          <h3>Collection</h3>
-          <p>
-            Prefer to collect? Get in touch and we'll
-            arrange collection details with you.
-          </p>
-        </div>
-
-        <div class="service">
-          <div class="symbol" aria-hidden="true">♡</div>
-          <h3>Special Occasions</h3>
-          <p>
-            Need something sweet for a celebration or a gift?
-            Contact us to discuss your ideas.
-          </p>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- FAQS -->
-
-    <section id="faqs">
-
-      <h2 class="section-heading">
-        Frequently Asked Questions
-      </h2>
-
-      <div class="faq">
-
-        <details>
-          <summary>What flavours do you offer?</summary>
-          <p>
-            We currently offer Coffee Fudge,
-            Traditional Vanilla and Miss Marie.
-          </p>
-        </details>
-
-        <details>
-          <summary>What sizes are available?</summary>
-          <p>
-            Our fudge is available in small, medium and large sizes.
-            Prices are shown with each flavour.
-          </p>
-        </details>
-
-        <details>
-          <summary>Can I arrange delivery?</summary>
-          <p>
-            Yes, delivery is available.
-            Please contact us on WhatsApp to confirm the details.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I place an order?</summary>
-          <p>
-            Select one or more pink size bars, adjust your quantities
-            and tap the WhatsApp order button to send your order.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I pay for my order?</summary>
-          <p>
-            We accept EFT payments. Our banking details are displayed
-            in the How to Pay section and are also included in your
-            WhatsApp order message. Please send proof of payment
-            once payment has been made.
-          </p>
-        </details>
-
-      </div>
-
-    </section>
-
-    <!-- CONTACT -->
-
-    <section class="contact" id="contact">
-
-      <h2>Let's Make Life Sweeter</h2>
-
-      <p>Ready for your next fudge obsession?</p>
-
-      <p>
-        Proudly South African. Locally made with love. 🇿🇦
-      </p>
-
-      <div class="contact-actions">
-
-        <a
-          class="button"
-          href="https://wa.me/27718955079"
-          target="_blank"
-          rel="noopener"
-        >
-          WhatsApp Us
-        </a>
-
-        <a
-          class="button outline"
-          href="https://www.instagram.com/the.silk.spoon/"
-          target="_blank"
-          rel="noopener"
-        >
-          Instagram
-        </a>
-
-        <a
-          class="button outline"
-          href="https://www.facebook.com/profile.php?id=61582579814456"
-          target="_blank"
-          rel="noopener"
-        >
-          Facebook
-        </a>
-
-        <a
-          class="button outline"
-          href="https://www.tiktok.com/@the.silk.spoon?_r=1&_t=ZS-9ByF5sZHnyK"
-          target="_blank"
-          rel="noopener"
-        >
-          TikTok
-        </a>
-
-      </div>
-
-      <p>@the.silk.spoon</p>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    THE SILK SPOON |
-    WHISKED WITH ELEGANCE, BAKED TO PERFECTION
-
-    <br>
-
-    <div class="footer-socials">
-
-      <a
-        href="https://www.instagram.com/the.silk.spoon/"
-        target="_blank"
-        rel="noopener"
-      >
-        Instagram
-      </a>
-
-      <a
-        href="https://www.facebook.com/profile.php?id=61582579814456"
-        target="_blank"
-        rel="noopener"
-      >
-        Facebook
-      </a>
-
-      <a
-        href="https://www.tiktok.com/@the.silk.spoon?_r=1&_t=ZS-9ByF5sZHnyK"
-        target="_blank"
-        rel="noopener"
-      >
-        TikTok
-      </a>
-
+    <div id="order-summary">
+      Select your favourite fudge above!
     </div>
 
-    © 2026 The Silk Spoon. Made with love. ♡
+    <div class="order-total-box">
+      <span>Your estimated order total</span>
+      <strong id="order-total">R0.00</strong>
+    </div>
 
-  </footer>
+    <div class="order-piece-count" id="order-pieces">
+      Total pieces: 0
+    </div>
 
-  <!-- ORDERING JAVASCRIPT -->
+    <button type="button"
+            class="custom-order-button"
+            id="whatsapp-button"
+            onclick="sendFudgeOrder()"
+            disabled>
+      ♡ ORDER ON WHATSAPP
+    </button>
+  </div>
+</section>
 
-  <script>
+<!-- CUSTOMER REVIEWS -->
 
-    // PRODUCT INFORMATION AND PRICES
+<section class="reviews-section" id="reviews">
 
-    const products = [
+  <div class="eyebrow">A little customer love</div>
 
-      {
-        id: "coffee",
-        name: "Coffee Fudge",
-        description: "A delicious coffee-inspired treat for your sweet cravings.",
-        image: "Images/coffee-fudge.jpeg",
-        prices: {
-          Small: 45,
-          Medium: 70,
-          Large: 105
-        }
-      },
+  <h2 class="section-heading">Sweet Words From You ♡</h2>
 
-      {
-        id: "vanilla",
-        name: "Traditional Vanilla",
-        description: "A classic favourite with that nostalgic, homemade fudge feeling.",
-        image: "Images/traditional-vanilla.png",
-        prices: {
-          Small: 30,
-          Medium: 55,
-          Large: 90
-        }
-      },
+  <p class="section-intro">
+    Nothing makes us happier than knowing our fudge
+    has made someone's day a little sweeter.
+    Have you tried our fudge? We'd love to hear from you!
+  </p>
 
-      {
-        id: "marie",
-        name: "Miss Marie",
-        description: "Chocolate fudge with delicious biscuit pieces throughout.",
-        image: "Images/miss-marie.jpeg",
-        prices: {
-          Small: 50,
-          Medium: 75,
-          Large: 110
-        }
-      }
+  <div class="review-rating-overview">
+    <div class="average-rating" id="average-rating">—</div>
+    <div class="stars" id="average-stars">☆☆☆☆☆</div>
+    <p id="review-count">No reviews yet</p>
+  </div>
 
-    ];
+  <div class="reviews-grid" id="reviews-container">
+    <div class="empty-reviews">
+      Your lovely reviews will appear here ♡
+    </div>
+  </div>
 
-    const whatsappNumber = "27718955079";
+  <!-- CUSTOMER REVIEW FORM -->
 
-    // EFT PAYMENT DETAILS
-    // Replace these placeholders with your real banking details.
+  <form class="review-form" id="review-form">
 
-    const paymentDetails = {
-      accountName: "YOUR ACCOUNT NAME",
-      bank: "YOUR BANK",
-      accountNumber: "YOUR ACCOUNT NUMBER",
-      accountType: "YOUR ACCOUNT TYPE",
-      branchCode: "YOUR BRANCH CODE"
-    };
+    <h3>Leave Us A Little Love ♡</h3>
 
-    // SHOPPING CART
+    <p style="text-align:center;font-size:14px;line-height:1.6;">
+      Tried our fudge? Share your experience with us!
+    </p>
 
-    const cart = {};
+    <label for="review-name">Your name</label>
+    <input
+      type="text"
+      id="review-name"
+      maxlength="50"
+      placeholder="Enter your name"
+      required
+    >
 
-    // CREATE PRODUCT CARDS
+    <label for="review-rating">Your rating</label>
+    <select id="review-rating" required>
+      <option value="">Choose your rating</option>
+      <option value="5">★★★★★ - Absolutely loved it!</option>
+      <option value="4">★★★★ - Really enjoyed it!</option>
+      <option value="3">★★★ - It was lovely!</option>
+      <option value="2">★★ - It was okay</option>
+      <option value="1">★ - Could be better</option>
+    </select>
 
-    function displayProducts() {
+    <label for="review-text">Your review</label>
+    <textarea
+      id="review-text"
+      maxlength="600"
+      placeholder="Tell us what you thought about our fudge..."
+      required
+    ></textarea>
 
-      const productContainer = document.getElementById("products");
+    <button class="review-submit" type="submit">
+      ♡ SUBMIT MY REVIEW
+    </button>
 
-      productContainer.innerHTML = products.map(product => {
+    <div class="review-message"
+         id="review-message"
+         aria-live="polite"></div>
 
-        const sizeOptions = Object.entries(product.prices)
-          .map(([size, price]) => {
+  </form>
 
-            const key = product.id + "-" + size;
+  <p style="font-size:12px;max-width:600px;margin:20px auto 0;line-height:1.6;">
+    Reviews submitted here are saved in this browser in this
+    demonstration version. They are not automatically shared
+    with other visitors.
+  </p>
 
-            return `
-              <button
-                type="button"
-                class="price-option"
-                id="bar-${key}"
-                onclick="toggleSize('${product.id}', '${size}')"
-                aria-pressed="false"
-              >
-                <span>${size}</span>
-                <span class="size-price">R${price}</span>
-              </button>
+</section>
 
-              <div
-                class="quantity-row"
-                id="quantity-row-${key}"
-                style="display:none;"
-              >
+<!-- HOW TO PAY -->
 
-                <label>Quantity</label>
+<section class="payment-section" id="payment">
 
-                <button
-                  type="button"
-                  class="quantity-btn"
-                  onclick="changeQuantity(event, '${product.id}', '${size}', -1)"
-                  aria-label="Decrease quantity"
-                >−</button>
+  <div class="eyebrow">Easy payment</div>
+  <h2 class="section-heading">How to Pay ♡</h2>
 
-                <span
-                  class="quantity-value"
-                  id="quantity-${key}"
-                >1</span>
+  <p class="section-intro">
+    Placed your order? Lovely! Here's how to complete your payment.
+  </p>
 
-                <button
-                  type="button"
-                  class="quantity-btn"
-                  onclick="changeQuantity(event, '${product.id}', '${size}', 1)"
-                  aria-label="Increase quantity"
-                >+</button>
+  <div class="payment-card">
+    <h3>🏦 EFT Payment Details</h3>
 
-              </div>
-            `;
+    <p>Please use your name and surname as your payment reference.</p>
 
-          }).join("");
+    <div class="bank-details">
+      <p><strong>Account Name:</strong> YOUR ACCOUNT NAME</p>
+      <p><strong>Bank:</strong> YOUR BANK</p>
+      <p><strong>Account Number:</strong> YOUR ACCOUNT NUMBER</p>
+      <p><strong>Account Type:</strong> YOUR ACCOUNT TYPE</p>
+      <p><strong>Branch Code:</strong> YOUR BRANCH CODE</p>
+      <p><strong>Payment Reference:</strong> Your name and surname</p>
+    </div>
+
+    <p class="payment-note">
+      Once you've made payment, please send your proof of payment
+      to us on WhatsApp. Your order will be confirmed once payment
+      has been received.
+    </p>
+
+    <a class="payment-whatsapp"
+       href="https://wa.me/27718955079"
+       target="_blank" rel="noopener">
+      ♡ SEND PROOF OF PAYMENT
+    </a>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+
+<section class="story" id="story">
+  <div class="eyebrow">A little about us</div>
+  <h2 class="section-heading">A Little About Us</h2>
+
+  <p>
+    Hi, I am just a girl who likes to make fudge.
+    Fudge that will change your world.
+    Fudge like your Ouma used to make.
+    Fudge that will melt in your mouth.
+    Why are you still reading? Go buy my fudge (please)..
+  </p>
+</section>
+
+<!-- DELIVERY -->
+
+<section id="delivery">
+  <div class="services">
+
+    <div class="service">
+      <div class="symbol">♧</div>
+      <h3>Delivery</h3>
+      <p>
+        Delivery is available. Contact us on WhatsApp
+        to arrange your order and confirm delivery details.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="symbol">♧</div>
+      <h3>Collection</h3>
+      <p>
+        Prefer to collect? Get in touch and we'll
+        arrange collection details with you.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="symbol">♡</div>
+      <h3>Special Occasions</h3>
+      <p>
+        Need something sweet for a celebration or a gift?
+        Contact us to discuss your ideas.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQS -->
+
+<section id="faqs">
+  <h2 class="section-heading">Frequently Asked Questions</h2>
+
+  <div class="faq">
+
+    <details>
+      <summary>What flavours do you offer?</summary>
+      <p>
+        We currently offer Coffee Fudge,
+        Traditional Vanilla and Miss Marie.
+      </p>
+    </details>
+
+    <details>
+      <summary>What sizes are available?</summary>
+      <p>
+        Our fudge is available in small, medium and large sizes.
+        Prices are shown with each flavour.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I arrange delivery?</summary>
+      <p>
+        Yes, delivery is available.
+        Please contact us on WhatsApp to confirm the details.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I place an order?</summary>
+      <p>
+        Select one or more pink size bars, adjust your quantities
+        and tap the WhatsApp order button.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I pay for my order?</summary>
+      <p>
+        We accept EFT payments. Our banking details are displayed
+        in the How to Pay section. Please send proof of payment
+        once payment has been made.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I leave a review?</summary>
+      <p>
+        Absolutely! Visit our Customer Reviews section, enter
+        your name, choose a star rating and tell us what you think.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <h2>Let's Make Life Sweeter</h2>
+
+  <p>Ready for your next fudge obsession?</p>
+  <p>Proudly South African. Locally made with love. 🇿🇦</p>
+
+  <div class="contact-actions">
+    <a class="button"
+       href="https://wa.me/27718955079"
+       target="_blank" rel="noopener">
+      WhatsApp Us
+    </a>
+
+    <a class="button outline"
+       href="https://www.instagram.com/the.silk.spoon/"
+       target="_blank" rel="noopener">
+      Instagram
+    </a>
+
+    <a class="button outline"
+       href="https://www.facebook.com/profile.php?id=61582579814456"
+       target="_blank" rel="noopener">
+      Facebook
+    </a>
+
+    <a class="button outline"
+       href="https://www.tiktok.com/@the.silk.spoon?_r=1&_t=ZS-9ByF5sZHnyK"
+       target="_blank" rel="noopener">
+      TikTok
+    </a>
+  </div>
+
+  <p>@the.silk.spoon</p>
+</section>
+
+</main>
+
+<footer>
+  THE SILK SPOON |
+  WHISKED WITH ELEGANCE, BAKED TO PERFECTION
+
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/the.silk.spoon/">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61582579814456">Facebook</a>
+    <a href="https://www.tiktok.com/@the.silk.spoon?_r=1&_t=ZS-9ByF5sZHnyK">TikTok</a>
+  </div>
+
+  © 2026 The Silk Spoon. Made with love. ♡
+</footer>
+
+<script>
+
+// PRODUCT INFORMATION
+
+const products = [
+  {
+    id:"coffee",
+    name:"Coffee Fudge",
+    description:"A delicious coffee-inspired treat for your sweet cravings.",
+    image:"Images/coffee-fudge.jpeg",
+    prices:{Small:45,Medium:70,Large:105}
+  },
+  {
+    id:"vanilla",
+    name:"Traditional Vanilla",
+    description:"A classic favourite with that nostalgic, homemade fudge feeling.",
+    image:"Images/traditional-vanilla.png",
+    prices:{Small:30,Medium:55,Large:90}
+  },
+  {
+    id:"marie",
+    name:"Miss Marie",
+    description:"Chocolate fudge with delicious biscuit pieces throughout.",
+    image:"Images/miss-marie.jpeg",
+    prices:{Small:50,Medium:75,Large:110}
+  }
+];
+
+const whatsappNumber = "27718955079";
+
+const paymentDetails = {
+  accountName:"YOUR ACCOUNT NAME",
+  bank:"YOUR BANK",
+  accountNumber:"YOUR ACCOUNT NUMBER",
+  accountType:"YOUR ACCOUNT TYPE",
+  branchCode:"YOUR BRANCH CODE"
+};
+
+const cart = {};
+
+// DISPLAY PRODUCTS
+
+function displayProducts() {
+
+  const container = document.getElementById("products");
+
+  container.innerHTML = products.map(product => {
+
+    const sizeOptions = Object.entries(product.prices)
+      .map(([size,price]) => {
+
+        const key = product.id + "-" + size;
 
         return `
-          <article class="product-card">
+          <button type="button"
+            class="price-option"
+            id="bar-${key}"
+            onclick="toggleSize('${product.id}','${size}')"
+            aria-pressed="false">
 
-            <img
-              class="product-photo ${product.id === "coffee" ? "contain" : ""}"
-              src="${product.image}"
-              alt="${product.name}"
-            >
+            <span>${size}</span>
+            <span class="size-price">R${price}</span>
+          </button>
 
-            <div class="product-content">
+          <div class="quantity-row"
+               id="quantity-row-${key}"
+               style="display:none;">
 
-              <h3>${product.name}</h3>
+            <label>Quantity</label>
 
-              <p>${product.description}</p>
+            <button type="button"
+              class="quantity-btn"
+              onclick="changeQuantity(event,'${product.id}','${size}',-1)"
+              aria-label="Decrease quantity">−</button>
 
-              <div class="prices">
-                ${sizeOptions}
-              </div>
+            <span class="quantity-value"
+                  id="quantity-${key}">1</span>
 
-            </div>
-
-          </article>
+            <button type="button"
+              class="quantity-btn"
+              onclick="changeQuantity(event,'${product.id}','${size}',1)"
+              aria-label="Increase quantity">+</button>
+          </div>
         `;
-
       }).join("");
 
-    }
-
-    // SELECT OR DESELECT A PINK SIZE BAR
-
-    function toggleSize(productId, size) {
-
-      const key = productId + "-" + size;
-
-      if (cart[key] !== undefined) {
-
-        delete cart[key];
-
-      } else {
-
-        cart[key] = 1;
-
-      }
-
-      updateProducts();
-      updateOrder();
-
-    }
-
-    // PLUS AND MINUS QUANTITY BUTTONS
-
-    function changeQuantity(event, productId, size, change) {
-
-      event.stopPropagation();
-
-      const key = productId + "-" + size;
-
-      if (cart[key] === undefined) {
-        return;
-      }
-
-      const newQuantity = cart[key] + change;
-
-      if (newQuantity <= 0) {
-
-        delete cart[key];
-
-      } else if (newQuantity <= 99) {
-
-        cart[key] = newQuantity;
-
-      }
-
-      updateProducts();
-      updateOrder();
-
-    }
-
-    // UPDATE PINK BARS AND QUANTITY DISPLAY
-
-    function updateProducts() {
-
-      products.forEach(product => {
-
-        Object.keys(product.prices).forEach(size => {
-
-          const key = product.id + "-" + size;
-
-          const selected = cart[key] !== undefined;
-
-          const bar = document.getElementById("bar-" + key);
-          const row = document.getElementById("quantity-row-" + key);
-          const number = document.getElementById("quantity-" + key);
-
-          if (!bar || !row || !number) {
-            return;
-          }
-
-          bar.classList.toggle("selected", selected);
-
-          bar.setAttribute(
-            "aria-pressed",
-            String(selected)
-          );
-
-          row.style.display = selected ? "flex" : "none";
-
-          if (selected) {
-            number.textContent = cart[key];
-          }
-
-        });
-
-      });
-
-    }
-
-    // CALCULATE THE COMPLETE ORDER
-
-    function getOrder() {
-
-      const items = [];
-
-      let total = 0;
-      let quantityTotal = 0;
-
-      products.forEach(product => {
-
-        Object.keys(product.prices).forEach(size => {
-
-          const key = product.id + "-" + size;
-          const quantity = cart[key] || 0;
-
-          if (quantity > 0) {
-
-            const price = product.prices[size];
-            const subtotal = price * quantity;
-
-            items.push({
-              name: product.name,
-              size: size,
-              quantity: quantity,
-              price: price,
-              subtotal: subtotal
-            });
-
-            total += subtotal;
-            quantityTotal += quantity;
-
-          }
-
-        });
-
-      });
-
-      return {
-        items: items,
-        total: total,
-        quantityTotal: quantityTotal
-      };
-
-    }
-
-    // DISPLAY THE ORDER SUMMARY AND TOTAL
-
-    function updateOrder() {
-
-      const order = getOrder();
-
-      const summary = document.getElementById("order-summary");
-      const total = document.getElementById("order-total");
-      const pieces = document.getElementById("order-pieces");
-      const whatsappButton = document.getElementById("whatsapp-button");
-
-      total.textContent = "R" + order.total.toFixed(2);
-
-      pieces.textContent =
-        "Total pieces: " + order.quantityTotal;
-
-      whatsappButton.disabled = order.items.length === 0;
-
-      if (order.items.length === 0) {
-
-        summary.textContent =
-          "Select your favourite fudge above!";
-
-        return;
-
-      }
-
-      summary.innerHTML = order.items.map(item => `
-
-        <div class="summary-line">
-
-          <span>
-            ${item.quantity} × ${item.name} (${item.size})
-          </span>
-
-          <strong>
-            R${item.subtotal.toFixed(2)}
-          </strong>
-
+    return `
+      <article class="product-card">
+        <img class="product-photo ${product.id === "coffee" ? "contain" : ""}"
+          src="${product.image}"
+          alt="${product.name}">
+
+        <div class="product-content">
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <div class="prices">${sizeOptions}</div>
         </div>
+      </article>
+    `;
+  }).join("");
+}
 
-      `).join("");
+// SELECT SIZE
 
-    }
+function toggleSize(productId,size) {
 
-    // SEND ONE COMPLETE WHATSAPP ORDER WITH EFT DETAILS
+  const key = productId + "-" + size;
 
-    function sendFudgeOrder() {
+  if (cart[key] !== undefined) {
+    delete cart[key];
+  } else {
+    cart[key] = 1;
+  }
 
-      const order = getOrder();
+  updateProducts();
+  updateOrder();
+}
 
-      if (order.items.length === 0) {
+// CHANGE QUANTITY
 
-        alert("Please select at least one fudge item first!");
+function changeQuantity(event,productId,size,change) {
 
-        return;
+  event.stopPropagation();
 
+  const key = productId + "-" + size;
+
+  if (cart[key] === undefined) return;
+
+  const newQuantity = cart[key] + change;
+
+  if (newQuantity <= 0) {
+    delete cart[key];
+  } else if (newQuantity <= 99) {
+    cart[key] = newQuantity;
+  }
+
+  updateProducts();
+  updateOrder();
+}
+
+// UPDATE PRODUCT DISPLAY
+
+function updateProducts() {
+
+  products.forEach(product => {
+
+    Object.keys(product.prices).forEach(size => {
+
+      const key = product.id + "-" + size;
+      const selected = cart[key] !== undefined;
+
+      const bar = document.getElementById("bar-" + key);
+      const row = document.getElementById("quantity-row-" + key);
+      const number = document.getElementById("quantity-" + key);
+
+      if (!bar || !row || !number) return;
+
+      bar.classList.toggle("selected",selected);
+      bar.setAttribute("aria-pressed",String(selected));
+
+      row.style.display = selected ? "flex" : "none";
+
+      if (selected) number.textContent = cart[key];
+
+    });
+  });
+}
+
+// CALCULATE ORDER
+
+function getOrder() {
+
+  const items = [];
+  let total = 0;
+  let quantityTotal = 0;
+
+  products.forEach(product => {
+
+    Object.keys(product.prices).forEach(size => {
+
+      const key = product.id + "-" + size;
+      const quantity = cart[key] || 0;
+
+      if (quantity > 0) {
+
+        const price = product.prices[size];
+        const subtotal = price * quantity;
+
+        items.push({
+          name:product.name,
+          size,
+          quantity,
+          price,
+          subtotal
+        });
+
+        total += subtotal;
+        quantityTotal += quantity;
       }
+    });
+  });
 
-      let message = "Hi The Silk Spoon! ♡\n\n";
+  return {items,total,quantityTotal};
+}
 
-      message += "I would like to place an order:\n\n";
+// UPDATE ORDER SUMMARY
 
-      order.items.forEach(item => {
+function updateOrder() {
 
-        message +=
-          item.name + " - " + item.size + "\n" +
-          "Quantity: " + item.quantity + "\n" +
-          "Subtotal: R" + item.subtotal.toFixed(2) + "\n\n";
+  const order = getOrder();
 
-      });
+  document.getElementById("order-total").textContent =
+    "R" + order.total.toFixed(2);
 
-      message += "----------------------\n";
+  document.getElementById("order-pieces").textContent =
+    "Total pieces: " + order.quantityTotal;
 
-      message +=
-        "Total pieces: " + order.quantityTotal + "\n";
+  document.getElementById("whatsapp-button").disabled =
+    order.items.length === 0;
 
-      message +=
-        "TOTAL: R" + order.total.toFixed(2) + "\n\n";
+  const summary = document.getElementById("order-summary");
 
-      message += "----------------------\n";
+  if (order.items.length === 0) {
+    summary.textContent = "Select your favourite fudge above!";
+    return;
+  }
 
-      message += "♡ EFT PAYMENT DETAILS ♡\n\n";
+  summary.innerHTML = order.items.map(item => `
+    <div class="summary-line">
+      <span>${item.quantity} × ${item.name} (${item.size})</span>
+      <strong>R${item.subtotal.toFixed(2)}</strong>
+    </div>
+  `).join("");
+}
 
-      message +=
-        "Account Name: " + paymentDetails.accountName + "\n";
+// SEND WHATSAPP ORDER
 
-      message +=
-        "Bank: " + paymentDetails.bank + "\n";
+function sendFudgeOrder() {
 
-      message +=
-        "Account Number: " + paymentDetails.accountNumber + "\n";
+  const order = getOrder();
 
-      message +=
-        "Account Type: " + paymentDetails.accountType + "\n";
+  if (!order.items.length) {
+    alert("Please select at least one fudge item first!");
+    return;
+  }
 
-      message +=
-        "Branch Code: " + paymentDetails.branchCode + "\n\n";
+  let message = "Hi The Silk Spoon! ♡\n\n";
+  message += "I would like to place an order:\n\n";
 
-      message +=
-        "Payment Reference: Your name and surname\n\n";
+  order.items.forEach(item => {
+    message += item.name + " - " + item.size + "\n";
+    message += "Quantity: " + item.quantity + "\n";
+    message += "Subtotal: R" + item.subtotal.toFixed(2) + "\n\n";
+  });
 
-      message +=
-        "Please send your proof of payment on WhatsApp once payment has been made.\n\n";
+  message += "----------------------\n";
+  message += "Total pieces: " + order.quantityTotal + "\n";
+  message += "TOTAL: R" + order.total.toFixed(2) + "\n\n";
+  message += "♡ EFT PAYMENT DETAILS ♡\n\n";
+  message += "Account Name: " + paymentDetails.accountName + "\n";
+  message += "Bank: " + paymentDetails.bank + "\n";
+  message += "Account Number: " + paymentDetails.accountNumber + "\n";
+  message += "Account Type: " + paymentDetails.accountType + "\n";
+  message += "Branch Code: " + paymentDetails.branchCode + "\n\n";
+  message += "Payment Reference: Your name and surname\n\n";
+  message += "Please send your proof of payment on WhatsApp.\n\n";
+  message += "Your order will be confirmed once payment has been received.\n\n";
+  message += "Thank you for supporting The Silk Spoon! 🇿🇦♡";
 
-      message +=
-        "Your order will be confirmed once payment has been received.\n\n";
+  const url = "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
 
-      message +=
-        "Thank you for supporting The Silk Spoon! 🇿🇦♡";
+  window.open(url,"_blank");
+}
 
-      const whatsappURL =
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(message);
+// ===================================
+// CUSTOMER REVIEW FUNCTIONALITY
+// ===================================
 
-      window.open(whatsappURL, "_blank");
+const REVIEW_STORAGE_KEY = "silkSpoonCustomerReviews";
 
+function getReviews() {
+
+  try {
+    const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
+    const reviews = saved ? JSON.parse(saved) : [];
+
+    return Array.isArray(reviews) ? reviews : [];
+
+  } catch(error) {
+    console.error("Could not load reviews:",error);
+    return [];
+  }
+}
+
+// DISPLAY REVIEWS
+
+function displayReviews() {
+
+  const reviews = getReviews();
+
+  const container = document.getElementById("reviews-container");
+  const averageElement = document.getElementById("average-rating");
+  const starsElement = document.getElementById("average-stars");
+  const countElement = document.getElementById("review-count");
+
+  if (reviews.length === 0) {
+
+    averageElement.textContent = "—";
+    starsElement.textContent = "☆☆☆☆☆";
+    countElement.textContent = "No reviews yet";
+
+    container.innerHTML = `
+      <div class="empty-reviews">
+        Be the first to share your sweet experience! ♡
+      </div>
+    `;
+
+    return;
+  }
+
+  const average = reviews.reduce(
+    (sum,review) => sum + Number(review.rating),0
+  ) / reviews.length;
+
+  averageElement.textContent = average.toFixed(1);
+  starsElement.textContent = "★".repeat(Math.round(average)) +
+    "☆".repeat(5-Math.round(average));
+
+  countElement.textContent =
+    reviews.length + (reviews.length === 1 ? " customer review" : " customer reviews");
+
+  container.replaceChildren();
+
+  reviews.slice().reverse().forEach(review => {
+
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const starLine = document.createElement("div");
+    starLine.className = "stars";
+    starLine.textContent =
+      "★".repeat(review.rating) + "☆".repeat(5-review.rating);
+
+    const heading = document.createElement("h3");
+    heading.textContent = review.name;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = review.text;
+
+    const date = document.createElement("div");
+    date.className = "review-date";
+    date.textContent = review.date;
+
+    card.append(starLine,heading,paragraph,date);
+    container.appendChild(card);
+
+  });
+}
+
+// SUBMIT CUSTOMER REVIEW
+
+document.getElementById("review-form")
+  .addEventListener("submit",function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("review-name")
+      .value.trim();
+
+    const rating = Number(
+      document.getElementById("review-rating").value
+    );
+
+    const reviewText = document.getElementById("review-text")
+      .value.trim();
+
+    const message = document.getElementById("review-message");
+
+    if (!name || !reviewText || rating < 1 || rating > 5) {
+
+      message.textContent =
+        "Please complete all fields before submitting. ♡";
+
+      return;
     }
 
-    // START THE WEBSITE
+    if (name.length > 50 || reviewText.length > 600) {
+      message.textContent = "Please shorten your review.";
+      return;
+    }
 
-    displayProducts();
-    updateOrder();
+    const reviews = getReviews();
 
-  </script>
+    const newReview = {
+      name:name,
+      rating:rating,
+      text:reviewText,
+      date:new Date().toLocaleDateString("en-ZA")
+    };
+
+    reviews.push(newReview);
+
+    try {
+
+      localStorage.setItem(
+        REVIEW_STORAGE_KEY,
+        JSON.stringify(reviews)
+      );
+
+      this.reset();
+
+      message.textContent =
+        "Thank you for your lovely review! ♡";
+
+      displayReviews();
+
+    } catch(error) {
+
+      message.textContent =
+        "Sorry, we couldn't save your review. Please try again.";
+
+      console.error("Review storage error:",error);
+    }
+
+  });
+
+// START WEBSITE
+
+displayProducts();
+updateOrder();
+displayReviews();
+
+</script>
 
 </body>
 </html>
-
