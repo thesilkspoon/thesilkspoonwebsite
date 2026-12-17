@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,199 +32,121 @@ body {
 a { color:inherit; }
 button,input,textarea,select { font:inherit; }
 img { max-width:100%; }
+
 .announcement {
-  background:var(--brown);
-  color:white;
-  text-align:center;
-  padding:10px 14px;
-  font:11px/1.5 Arial,sans-serif;
+  background:var(--brown); color:white; text-align:center;
+  padding:10px 14px; font:11px/1.5 Arial,sans-serif;
   letter-spacing:1px;
 }
-.brand-header {
-  text-align:center;
-  padding:18px 16px 14px;
-  background:var(--peach);
-}
+.brand-header { text-align:center; padding:18px 16px 14px; background:var(--peach); }
 .brand-logo {
-  display:block;
-  width:min(230px,65vw);
-  max-height:190px;
-  object-fit:contain;
-  margin:0 auto 5px;
-  mix-blend-mode:multiply;
+  display:block; width:min(230px,65vw); max-height:190px;
+  object-fit:contain; margin:0 auto 5px; mix-blend-mode:multiply;
 }
 .brand-tagline {
-  margin:0;
-  font:11px/1.5 Arial,sans-serif;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--brown);
+  margin:0; font:11px/1.5 Arial,sans-serif;
+  letter-spacing:1.5px; text-transform:uppercase; color:var(--brown);
 }
 nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px 20px;
-  padding:14px;
-  background:var(--brown);
-  color:white;
-  font:11px Arial,sans-serif;
-  letter-spacing:.7px;
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:10px 20px; padding:14px; background:var(--brown);
+  color:white; font:11px Arial,sans-serif; letter-spacing:.7px;
 }
 nav a { text-decoration:none; }
 nav a:hover { text-decoration:underline; }
+
 .hero {
-  min-height:450px;
-  display:flex;
-  align-items:center;
+  min-height:450px; display:flex; align-items:center;
   padding:55px max(7vw,22px);
-  background:
-    linear-gradient(90deg,rgba(253,220,206,.88),rgba(253,220,206,.32)),
-    url("Images/hero1.png") center/cover no-repeat;
+  background:linear-gradient(90deg,rgba(253,220,206,.88),rgba(253,220,206,.32)),
+  url("Images/hero1.png") center/cover no-repeat;
 }
 .hero-copy { max-width:490px; }
 .eyebrow {
-  color:var(--brown);
-  font:11px Arial,sans-serif;
-  letter-spacing:2px;
-  text-transform:uppercase;
+  color:var(--brown); font:11px Arial,sans-serif;
+  letter-spacing:2px; text-transform:uppercase;
 }
 h1 {
-  margin:12px 0;
-  color:var(--brown);
-  font-size:clamp(38px,5vw,60px);
-  line-height:1.04;
-  font-style:italic;
-  font-weight:normal;
+  margin:12px 0; color:var(--brown);
+  font-size:clamp(38px,5vw,60px); line-height:1.04;
+  font-style:italic; font-weight:normal;
 }
 .hero-copy p { font-size:18px; line-height:1.6; }
 .button {
-  display:inline-block;
-  padding:13px 24px;
-  border-radius:30px;
-  background:var(--brown);
-  color:white;
-  text-decoration:none;
-  font:12px Arial,sans-serif;
-  letter-spacing:.7px;
-  transition:.2s;
-  border:1px solid var(--brown);
-  cursor:pointer;
+  display:inline-block; padding:13px 24px; border-radius:30px;
+  background:var(--brown); color:white; text-decoration:none;
+  font:12px Arial,sans-serif; letter-spacing:.7px;
+  transition:.2s; border:1px solid var(--brown); cursor:pointer;
 }
 .button:hover { background:var(--dark); border-color:var(--dark); transform:translateY(-2px); }
 .button.outline { background:transparent; color:var(--brown); }
 .button.outline:hover { background:var(--brown); color:white; }
+
 section { padding:58px 6vw; }
-.section-heading {
-  text-align:center;
-  margin:0 0 10px;
-  font-size:34px;
-  color:var(--brown);
-}
+.section-heading { text-align:center; margin:0 0 10px; font-size:34px; color:var(--brown); }
 .section-intro {
-  text-align:center;
-  margin:0 auto 30px;
-  max-width:720px;
-  line-height:1.7;
-  font-size:15px;
+  text-align:center; margin:0 auto 30px;
+  max-width:720px; line-height:1.7; font-size:15px;
 }
-.love-section { background:white; }
+.love-section,.gallery-section,.payment-section { background:white; }
 .love-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:20px;
-  max-width:1050px;
-  margin:auto;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:20px; max-width:1050px; margin:auto;
 }
 .love-card { text-align:center; padding:20px 12px; }
 .love-icon { font-size:31px; color:var(--pink-dark); }
 .love-card h3 { color:var(--brown); font-size:19px; margin:10px 0; }
 .love-card p { font:13px/1.6 Arial,sans-serif; margin:0; }
-/* Product collection */
+
 .products {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-  max-width:1120px;
-  margin:auto;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px; max-width:1120px; margin:auto;
 }
 .product-card {
-  overflow:hidden;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  box-shadow:0 5px 15px rgba(73,48,34,.06);
+  overflow:hidden; background:white; border:1px solid var(--line);
+  border-radius:13px; box-shadow:0 5px 15px rgba(73,48,34,.06);
   text-align:center;
 }
 .product-photo {
-  width:100%;
-  height:220px;
-  display:block;
-  object-fit:cover;
-  background:var(--blush);
+  width:100%; height:220px; display:block;
+  object-fit:cover; background:var(--blush);
 }
 .product-photo.contain { object-fit:contain; padding:8px; }
 .product-content { padding:17px 18px 20px; }
 .product-content h3 { margin:0 0 7px; font-size:24px; }
 .product-content p { min-height:42px; font-size:14px; line-height:1.5; }
 .price-option {
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px;
-  margin:4px 0;
-  border:2px solid transparent;
-  border-radius:5px;
-  background:var(--blush);
-  color:var(--dark);
-  font:14px Arial,sans-serif;
-  cursor:pointer;
-  text-align:left;
+  width:100%; display:flex; justify-content:space-between;
+  align-items:center; padding:10px; margin:4px 0;
+  border:2px solid transparent; border-radius:5px;
+  background:var(--blush); color:var(--dark);
+  font:14px Arial,sans-serif; cursor:pointer; text-align:left;
 }
 .price-option:hover,.price-option.selected { background:var(--peach); }
 .price-option.selected { border-color:var(--brown); font-weight:bold; }
 .size-price { font-weight:bold; }
 .quantity-row {
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:9px;
-  margin:7px 0 10px;
-  padding:3px 2px;
+  display:flex; align-items:center; justify-content:flex-end;
+  gap:9px; margin:7px 0 10px; padding:3px 2px;
 }
 .quantity-row label { font:12px Arial,sans-serif; margin-right:auto; }
 .quantity-btn,.box-quantity button {
-  width:32px;
-  height:32px;
-  border:0;
-  border-radius:50%;
-  background:var(--pink);
-  color:white;
-  font-size:21px;
-  cursor:pointer;
+  width:32px; height:32px; border:0; border-radius:50%;
+  background:var(--pink); color:white; font-size:21px; cursor:pointer;
 }
 .quantity-btn:hover,.box-quantity button:hover { background:var(--pink-dark); }
 .quantity-value { min-width:22px; text-align:center; font:bold 15px Arial,sans-serif; }
-/* Order summary */
+
 .order-box {
-  max-width:650px;
-  margin:40px auto 0;
-  padding:25px 22px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  box-shadow:var(--shadow);
-  text-align:center;
+  max-width:650px; margin:40px auto 0; padding:25px 22px;
+  background:white; border:1px solid var(--line);
+  border-radius:15px; box-shadow:var(--shadow); text-align:center;
 }
 .order-box h3 { color:var(--brown); font-size:26px; font-weight:normal; font-style:italic; }
 #order-summary { text-align:left; font:14px/1.7 Arial,sans-serif; margin:15px 0; }
 .summary-line {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  border-bottom:1px solid var(--line);
-  padding:9px 0;
+  display:flex; justify-content:space-between; gap:12px;
+  border-bottom:1px solid var(--line); padding:9px 0;
 }
 .summary-line strong { white-space:nowrap; }
 .order-piece-count { text-align:right; font:bold 13px Arial,sans-serif; margin-top:15px; }
@@ -231,41 +154,25 @@ section { padding:58px 6vw; }
 .order-total-box span { display:block; font-size:14px; }
 #order-total { display:block; margin-top:5px; color:var(--brown); font-size:30px; }
 .custom-order-button,.review-submit {
-  display:block;
-  width:100%;
-  margin-top:18px;
-  padding:15px;
-  border:0;
-  border-radius:30px;
-  background:var(--brown);
-  color:white;
-  font:13px Arial,sans-serif;
-  letter-spacing:1px;
-  cursor:pointer;
+  display:block; width:100%; margin-top:18px; padding:15px;
+  border:0; border-radius:30px; background:var(--brown);
+  color:white; font:13px Arial,sans-serif; letter-spacing:1px; cursor:pointer;
 }
 .custom-order-button:disabled,.box-add-button:disabled { opacity:.45; cursor:not-allowed; }
-/* Build a box */
-.box-builder-section { background:var(--peach); }
+
+.box-builder-section,.story { background:var(--peach); }
 .box-builder {
-  max-width:1000px;
-  margin:auto;
-  padding:28px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:var(--shadow);
+  max-width:1000px; margin:auto; padding:28px;
+  background:white; border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow);
 }
 .box-builder-intro { text-align:center; line-height:1.7; margin-bottom:25px; }
 .box-flavours { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
 .box-flavour { padding:17px 13px; background:#FFFAF7; border:1px solid var(--line); border-radius:12px; }
 .box-flavour h3 { color:var(--brown); font-size:19px; margin:0 0 12px; text-align:center; }
 .box-size-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:7px;
-  padding:9px 0;
-  border-top:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:7px; padding:9px 0; border-top:1px solid var(--line);
   font:12px Arial,sans-serif;
 }
 .box-size-info strong { display:block; margin-bottom:3px; }
@@ -278,102 +185,62 @@ section { padding:58px 6vw; }
 .box-total strong { display:block; color:var(--brown); font-size:30px; margin:6px 0; }
 .box-piece-count { font:12px Arial,sans-serif; margin-bottom:12px; }
 .box-add-button {
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:30px;
-  background:var(--brown);
-  color:white;
-  font:13px Arial,sans-serif;
-  letter-spacing:1px;
-  cursor:pointer;
+  width:100%; padding:15px; border:0; border-radius:30px;
+  background:var(--brown); color:white; font:13px Arial,sans-serif;
+  letter-spacing:1px; cursor:pointer;
 }
 .box-add-button:hover { background:var(--dark); }
 .box-message { text-align:center; color:var(--brown); font:13px Arial,sans-serif; margin-top:12px; }
-/* Story and photo gallery */
-.story { background:var(--peach); text-align:center; }
+
+.story { text-align:center; }
 .story p { max-width:760px; margin:15px auto 0; line-height:1.8; font-size:16px; }
-.gallery-section { background:white; }
 .photo-gallery {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  max-width:1100px;
-  margin:auto;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px; max-width:1100px; margin:auto;
 }
-.gallery-item { display:block; overflow:hidden; border-radius:13px; aspect-ratio:1/1; background:var(--blush); }
+.gallery-item { display:block; overflow:hidden; border-radius:13px; aspect-ratio:1; background:var(--blush); }
 .gallery-item img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .4s; }
 .gallery-item:hover img { transform:scale(1.06); }
 .gallery-caption { text-align:center; margin-top:22px; color:var(--brown); font-size:13px; font-style:italic; }
-/* Delivery information */
-.services {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-  max-width:1050px;
-  margin:auto;
-}
+.services { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; max-width:1050px; margin:auto; }
 .service { text-align:center; padding:10px 15px; }
 .service .symbol { font-size:32px; color:var(--brown); }
 .service h3 { font-size:22px; }
 .service p { line-height:1.6; font-size:14px; }
-/* Payment */
-.payment-section { text-align:center; background:#fff; }
+
 .payment-card {
-  max-width:600px;
-  margin:25px auto 0;
-  padding:30px;
-  background:var(--cream);
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:var(--shadow);
+  max-width:600px; margin:25px auto 0; padding:30px;
+  background:var(--cream); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow);
 }
 .payment-card h3 { color:var(--brown); font-size:25px; font-weight:normal; }
-.payment-card > p { line-height:1.6; }
+.payment-card>p { line-height:1.6; }
 .bank-details {
-  background:var(--blush);
-  padding:20px;
-  border-radius:12px;
-  text-align:left;
-  margin:22px 0;
-  font:14px/1.8 Arial,sans-serif;
+  background:var(--blush); padding:20px; border-radius:12px;
+  text-align:left; margin:22px 0; font:14px/1.8 Arial,sans-serif;
 }
 .bank-details p { margin:5px 0; overflow-wrap:anywhere; }
 .payment-note { color:var(--brown); font-size:14px; line-height:1.7; }
 .payment-whatsapp {
-  display:inline-block;
-  padding:13px 22px;
-  border-radius:30px;
-  background:var(--pink);
-  color:var(--dark);
-  text-decoration:none;
-  font:bold 13px Arial,sans-serif;
+  display:inline-block; padding:13px 22px; border-radius:30px;
+  background:var(--pink); color:var(--dark);
+  text-decoration:none; font:bold 13px Arial,sans-serif;
 }
-/* Reviews */
+
 .reviews-section { background:var(--blush); text-align:center; }
 .review-rating-overview {
-  margin:22px auto 30px;
-  padding:20px;
-  max-width:300px;
-  background:white;
-  border-radius:14px;
-  border:1px solid var(--line);
+  margin:22px auto 30px; padding:20px; max-width:300px;
+  background:white; border-radius:14px; border:1px solid var(--line);
 }
 .average-rating { color:var(--brown); font-size:38px; font-weight:bold; }
 .stars { color:var(--gold); letter-spacing:3px; font-size:19px; }
 .reviews-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  max-width:1050px;
-  margin:0 auto 35px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px; max-width:1050px; margin:0 auto 35px;
 }
 .review-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:22px;
-  text-align:left;
+  background:white; border:1px solid var(--line);
+  border-radius:13px; padding:22px; text-align:left;
   box-shadow:0 5px 15px rgba(73,48,34,.05);
 }
 .review-card .stars { font-size:16px; }
@@ -381,115 +248,139 @@ section { padding:58px 6vw; }
 .review-card p { font:14px/1.7 Arial,sans-serif; overflow-wrap:anywhere; }
 .review-date { color:#927C70; font:11px Arial,sans-serif; }
 .review-form {
-  max-width:600px;
-  margin:35px auto 0;
-  padding:28px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  text-align:left;
+  max-width:600px; margin:35px auto 0; padding:28px;
+  background:white; border:1px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow); text-align:left;
 }
 .review-form h3 { text-align:center; font-size:25px; color:var(--brown); font-weight:normal; margin-top:0; }
 .review-form label { display:block; margin:15px 0 7px; font:bold 13px Arial,sans-serif; }
 .review-form input,.review-form textarea,.review-form select {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:#FFFCFA;
-  color:var(--dark);
-  font:14px Arial,sans-serif;
+  width:100%; padding:12px; border:1px solid var(--line);
+  border-radius:7px; background:#FFFCFA; color:var(--dark); font:14px Arial,sans-serif;
 }
 .review-form textarea { min-height:110px; resize:vertical; }
 .review-message { text-align:center; font:13px/1.6 Arial,sans-serif; margin-top:15px; color:var(--brown); }
 .empty-reviews { grid-column:1/-1; text-align:center; padding:25px; color:var(--brown); }
-/* Social links */
+
 .social-section { background:var(--cream); }
 .social-gallery {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:17px;
-  max-width:1000px;
-  margin:25px auto;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px; max-width:1000px; margin:25px auto;
 }
 .social-card {
-  position:relative;
-  overflow:hidden;
-  display:block;
-  border-radius:13px;
-  background:var(--blush);
-  aspect-ratio:4/5;
-  text-decoration:none;
+  position:relative; overflow:hidden; display:block;
+  border-radius:13px; background:var(--blush);
+  aspect-ratio:4/5; text-decoration:none;
 }
 .social-card img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s; }
 .social-card:hover img { transform:scale(1.05); }
 .social-overlay {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:25px 10px 12px;
+  position:absolute; bottom:0; left:0; right:0; padding:25px 10px 12px;
   background:linear-gradient(transparent,rgba(40,25,18,.78));
-  color:white;
-  font:12px Arial,sans-serif;
-  text-align:center;
+  color:white; font:12px Arial,sans-serif; text-align:center;
 }
 .social-heading { text-align:center; color:var(--brown); font-size:25px; font-style:italic; margin-top:38px; }
-/* FAQ */
 .faq { max-width:800px; margin:auto; }
 details { margin:9px 0; padding:13px 17px; border:1px solid var(--line); border-radius:9px; background:#fffaf7; }
 summary { cursor:pointer; font-weight:bold; }
 details p { line-height:1.6; }
-/* Contact */
 .contact {
-  text-align:center;
-  background:var(--peach);
-  border-radius:45px 45px 0 0;
-  padding:50px 20px;
+  text-align:center; background:var(--peach);
+  border-radius:45px 45px 0 0; padding:50px 20px;
 }
 .contact h2 { margin:0 0 10px; color:var(--brown); font-size:38px; font-style:italic; }
 .contact-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:22px 0; }
-.contact-email {
-  display:inline-block;
-  margin:8px 0;
-  color:var(--brown);
-  font:15px Arial,sans-serif;
-  text-decoration:none;
-}
+.contact-email { display:inline-block; margin:8px 0; color:var(--brown); font:15px Arial,sans-serif; text-decoration:none; }
 .contact-email:hover { text-decoration:underline; }
-/* Footer and WhatsApp shortcut */
 footer {
-  padding:22px;
-  background:var(--brown);
-  color:var(--cream);
-  text-align:center;
-  font:11px/1.8 Arial,sans-serif;
-  letter-spacing:.7px;
+  padding:22px; background:var(--brown); color:var(--cream);
+  text-align:center; font:11px/1.8 Arial,sans-serif; letter-spacing:.7px;
 }
 .footer-socials { margin:12px 0; }
 .footer-socials a { display:inline-block; color:white; text-decoration:none; margin:0 9px; }
 .footer-email { color:white; text-decoration:none; letter-spacing:0; }
 .footer-email:hover { text-decoration:underline; }
 .floating-whatsapp {
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:1000;
-  width:55px;
-  height:55px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#25D366;
-  color:white;
-  font:26px Arial,sans-serif;
-  text-decoration:none;
+  position:fixed; right:20px; bottom:20px; z-index:1000;
+  width:55px; height:55px; display:flex; align-items:center;
+  justify-content:center; border-radius:50%; background:#25D366;
+  color:white; font:26px Arial,sans-serif; text-decoration:none;
   box-shadow:0 4px 15px rgba(0,0,0,.2);
 }
 .floating-whatsapp:hover { transform:scale(1.08); }
-/* Responsive layout */
+
+/* WHATSAPP CHECKOUT WINDOW */
+.checkout-modal {
+  position:fixed; inset:0; z-index:2000; display:none;
+  align-items:center; justify-content:center; padding:18px;
+  background:rgba(35,22,15,.58); overflow-y:auto;
+}
+.checkout-modal.open { display:flex; }
+.checkout-panel {
+  position:relative; width:min(100%,650px); max-height:92vh;
+  overflow-y:auto; background:var(--cream); border:1px solid var(--line);
+  border-radius:18px; padding:26px; box-shadow:0 15px 50px rgba(0,0,0,.22);
+}
+.checkout-close {
+  position:absolute; right:16px; top:12px; border:0;
+  background:transparent; color:var(--brown); font-size:28px; cursor:pointer;
+}
+.checkout-panel h2 {
+  text-align:center; color:var(--brown); font-size:29px;
+  font-weight:normal; font-style:italic; margin:4px 25px 8px;
+}
+.checkout-subtitle {
+  text-align:center; font:13px/1.6 Arial,sans-serif;
+  margin:0 auto 20px; max-width:480px;
+}
+.checkout-summary {
+  background:white; border:1px solid var(--line);
+  border-radius:12px; padding:15px; margin:15px 0;
+}
+.checkout-summary h3 { color:var(--brown); font-size:19px; font-weight:normal; margin:0 0 8px; }
+.checkout-summary-line {
+  display:flex; justify-content:space-between; gap:12px;
+  padding:7px 0; border-bottom:1px solid var(--line);
+  font:13px/1.5 Arial,sans-serif;
+}
+.checkout-summary-line:last-child { border-bottom:0; }
+.checkout-grand-total {
+  display:flex; justify-content:space-between; gap:12px;
+  margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
+  color:var(--brown); font-weight:bold;
+}
+.checkout-field { margin:13px 0; }
+.checkout-field label {
+  display:block; margin-bottom:6px;
+  font:bold 13px Arial,sans-serif; color:var(--dark);
+}
+.checkout-field input,.checkout-field textarea,.checkout-field select {
+  width:100%; padding:12px; border:1px solid var(--line);
+  border-radius:8px; background:white; color:var(--dark); font:14px Arial,sans-serif;
+}
+.checkout-field textarea { min-height:75px; resize:vertical; }
+.checkout-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.choice-card {
+  display:flex; align-items:center; gap:8px; padding:12px;
+  border:1px solid var(--line); border-radius:9px;
+  background:white; font:13px Arial,sans-serif; cursor:pointer;
+}
+.choice-card:has(input:checked) { border-color:var(--brown); background:var(--peach); }
+.choice-card input { accent-color:var(--brown); }
+.checkout-help { font:12px/1.5 Arial,sans-serif; color:#80695C; margin:6px 0; }
+.checkout-payment {
+  background:var(--blush); border-radius:10px; padding:14px;
+  margin:16px 0; font:13px/1.6 Arial,sans-serif;
+}
+.checkout-payment strong { color:var(--brown); }
+.checkout-error { color:#a12e2e; font:13px Arial,sans-serif; margin:10px 0; display:none; }
+.checkout-submit {
+  width:100%; padding:15px; border:0; border-radius:30px;
+  background:var(--brown); color:white; font:13px Arial,sans-serif;
+  letter-spacing:.8px; cursor:pointer;
+}
+.checkout-submit:hover { background:var(--dark); }
+
 @media(max-width:760px) {
   .hero { min-height:390px; text-align:center; padding:35px 22px; justify-content:center; background-position:60% center; }
   .products,.reviews-grid { grid-template-columns:1fr; max-width:430px; margin-left:auto; margin-right:auto; }
@@ -504,20 +395,23 @@ footer {
   .payment-card,.review-form,.box-builder { padding:22px 16px; }
   .section-heading { font-size:30px; }
   .floating-whatsapp { right:14px; bottom:14px; }
+  .checkout-panel { padding:24px 17px; }
 }
 @media(max-width:370px) {
   .photo-gallery,.social-gallery { grid-template-columns:1fr; }
+  .checkout-options { grid-template-columns:1fr; }
 }
 </style>
 </head>
+
 <body>
-<div class="announcement">
-♡ HANDMADE WITH LOVE • PROUDLY SOUTH AFRICAN 🇿🇦 • A LITTLE SWEETNESS GOES A LONG WAY ♡
-</div>
+<div class="announcement">♡ HANDMADE WITH LOVE • PROUDLY SOUTH AFRICAN 🇿🇦 • A LITTLE SWEETNESS GOES A LONG WAY ♡</div>
+
 <header class="brand-header" id="home">
   <img class="brand-logo" src="Images/silk-spoon-logo.jpeg" alt="The Silk Spoon logo">
   <p class="brand-tagline">Whisked with elegance, baked to perfection</p>
 </header>
+
 <nav aria-label="Main navigation">
   <a href="#home">HOME</a>
   <a href="#fudge">OUR FUDGE</a>
@@ -531,6 +425,7 @@ footer {
   <a href="#faqs">FAQS</a>
   <a href="#contact">CONTACT</a>
 </nav>
+
 <main>
 <section class="hero">
   <div class="hero-copy">
@@ -541,6 +436,7 @@ footer {
     <a class="button" href="#fudge">EXPLORE OUR FUDGE</a>
   </div>
 </section>
+
 <section class="love-section">
   <h2 class="section-heading">A Little Something Special ♡</h2>
   <p class="section-intro">Little treats, lovingly made and ready to make your day sweeter.</p>
@@ -551,6 +447,7 @@ footer {
     <div class="love-card"><div class="love-icon">🇿🇦</div><h3>Locally Made</h3><p>Proudly South African fudge.</p></div>
   </div>
 </section>
+
 <section id="fudge">
   <h2 class="section-heading">Our Fudge Collection</h2>
   <p class="section-intro">Three delicious favourites, lovingly made for those moments when only something sweet will do. Choose a size and quantity to start your order.</p>
@@ -563,11 +460,10 @@ footer {
       <strong id="order-total">R0.00</strong>
     </div>
     <div class="order-piece-count" id="order-pieces">Total pieces: 0</div>
-    <button type="button" class="custom-order-button" id="whatsapp-button" onclick="sendFudgeOrder()" disabled>
-      ♡ ORDER ON WHATSAPP
-    </button>
+    <button type="button" class="custom-order-button" id="whatsapp-button" onclick="openCheckout()" disabled>♡ CONTINUE TO CHECKOUT</button>
   </div>
 </section>
+
 <section class="box-builder-section" id="build-box">
   <div class="eyebrow" style="text-align:center;">Something sweet for someone special</div>
   <h2 class="section-heading">Build Your Own Fudge Box 🎀</h2>
@@ -587,11 +483,13 @@ footer {
     </div>
   </div>
 </section>
+
 <section class="story" id="story">
   <div class="eyebrow">A little about us</div>
   <h2 class="section-heading">A Little About Us</h2>
   <p>Hi, I am just a girl who likes to make fudge. Fudge that will change your world. Fudge like your Ouma used to make. Fudge that will melt in your mouth. Why are you still reading? Go buy my fudge (please)..</p>
 </section>
+
 <section class="gallery-section" id="gallery">
   <div class="eyebrow" style="text-align:center;">A little visual sweetness</div>
   <h2 class="section-heading">A Taste of The Silk Spoon ♡</h2>
@@ -599,6 +497,7 @@ footer {
   <div class="photo-gallery" id="photo-gallery"></div>
   <p class="gallery-caption">Little moments, lots of sweetness. ♡</p>
 </section>
+
 <section id="delivery">
   <h2 class="section-heading">Delivery & Collection ♡</h2>
   <p class="section-intro">We offer delivery, or we can arrange collection at an agreed-upon spot that suits us both. 🤎 Please contact us to confirm the arrangements for your order.</p>
@@ -608,10 +507,11 @@ footer {
     <div class="service"><div class="symbol">♡</div><h3>Special Occasions</h3><p>Need something sweet for a celebration or a gift? Contact us to discuss your ideas.</p></div>
   </div>
 </section>
+
 <section class="payment-section" id="payment">
-  <div class="eyebrow">Easy payment</div>
+  <div class="eyebrow" style="text-align:center;">Easy payment</div>
   <h2 class="section-heading">How to Pay ♡</h2>
-  <p class="section-intro">Placed your order? Lovely! Here's how to complete your payment.</p>
+  <p class="section-intro">Once we've confirmed your order, you can use the EFT details below. Please send proof of payment on WhatsApp.</p>
   <div class="payment-card">
     <h3>🏦 EFT Payment Details</h3>
     <p>Please use your name and surname as your payment reference.</p>
@@ -623,10 +523,11 @@ footer {
       <p><strong>Branch Code:</strong> YOUR BRANCH CODE</p>
       <p><strong>Payment Reference:</strong> Your name and surname</p>
     </div>
-    <p class="payment-note">Please send your proof of payment to us on WhatsApp. Your order will be confirmed once payment has been received.</p>
-    <a class="payment-whatsapp" href="https://wa.me/27717838159" target="_blank" rel="noopener">♡ SEND PROOF OF PAYMENT</a>
+    <p class="payment-note">Please only make payment after we have confirmed your order and any delivery fee. Send your proof of payment to us on WhatsApp.</p>
+    <a class="payment-whatsapp" href="https://wa.me/27717838159?text=Hi%20The%20Silk%20Spoon%2C%20I%27d%20like%20to%20send%20my%20proof%20of%20payment." target="_blank" rel="noopener">♡ SEND PROOF OF PAYMENT</a>
   </div>
 </section>
+
 <section class="reviews-section" id="reviews">
   <div class="eyebrow">A little customer love</div>
   <h2 class="section-heading">Sweet Words From You ♡</h2>
@@ -660,6 +561,7 @@ footer {
   </form>
   <p style="font-size:12px;max-width:600px;margin:20px auto 0;line-height:1.6;">Please note: reviews submitted here are saved only in the visitor's browser. They are not sent to the business or shared with other visitors. A shared review system requires a website database or review service.</p>
 </section>
+
 <section class="social-section" id="social">
   <div class="eyebrow" style="text-align:center;">Come say hello</div>
   <h2 class="section-heading">Follow Our Sweet Little World ♡</h2>
@@ -675,6 +577,7 @@ footer {
     <a class="button outline" href="https://www.tiktok.com/@the.silk.spoon" target="_blank" rel="noopener">FOLLOW US ON TIKTOK</a>
   </div>
 </section>
+
 <section id="faqs">
   <h2 class="section-heading">Frequently Asked Questions</h2>
   <p class="section-intro">A few helpful details before placing your order.</p>
@@ -683,11 +586,12 @@ footer {
     <details><summary>What sizes are available?</summary><p>Our fudge is available in small, medium and large sizes. Prices are shown with each flavour.</p></details>
     <details><summary>Can I build my own fudge box?</summary><p>Absolutely! Use our Build Your Own Fudge Box section to mix and match your favourite flavours and sizes. Your total is calculated automatically.</p></details>
     <details><summary>Can I arrange delivery or collection?</summary><p>Yes. We offer delivery, or we can arrange collection at an agreed-upon spot that suits us both. Please contact us to confirm the details.</p></details>
-    <details><summary>How do I place an order?</summary><p>Select your fudge sizes, adjust your quantities, build a custom box if you'd like, and tap the WhatsApp order button. Complete the requested details in the WhatsApp message before sending it.</p></details>
-    <details><summary>How do I pay for my order?</summary><p>We accept EFT payments. Our banking details are displayed in the How to Pay section. Please send proof of payment once payment has been made. Your order is confirmed once payment has been received.</p></details>
+    <details><summary>How do I place an order?</summary><p>Select your fudge sizes, adjust your quantities, build a custom box if you'd like, and continue to checkout. Complete your details and send the prepared order through WhatsApp.</p></details>
+    <details><summary>How do I pay for my order?</summary><p>Once we confirm your order and any delivery fee, you can pay by EFT using the banking details in the How to Pay section. Please send proof of payment on WhatsApp. Your order is confirmed once payment has been received.</p></details>
     <details><summary>Can I leave a review?</summary><p>Absolutely! Visit our Customer Reviews section and share your experience. Please note that reviews are currently stored only in the browser where they are submitted.</p></details>
   </div>
 </section>
+
 <section class="contact" id="contact">
   <h2>Let's Make Life Sweeter</h2>
   <p>Ready for your next fudge obsession?</p>
@@ -703,6 +607,7 @@ footer {
   <a class="contact-email" href="mailto:thesilkspoon@gmail.com">✉ thesilkspoon@gmail.com</a>
 </section>
 </main>
+
 <footer>
   THE SILK SPOON | WHISKED WITH ELEGANCE, BAKED TO PERFECTION
   <div class="footer-socials">
@@ -713,12 +618,72 @@ footer {
   <p>Email: <a class="footer-email" href="mailto:thesilkspoon@gmail.com">thesilkspoon@gmail.com</a></p>
   © 2026 The Silk Spoon. Made with love. ♡
 </footer>
+
 <a class="floating-whatsapp" href="https://wa.me/27717838159" target="_blank" rel="noopener" aria-label="Chat to The Silk Spoon on WhatsApp">♡</a>
+
+<!-- CHECKOUT WINDOW -->
+<div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="checkout-panel">
+    <button class="checkout-close" type="button" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+    <h2 id="checkout-title">A Few Little Details 🎀</h2>
+    <p class="checkout-subtitle">Your fudge selection is ready! Please add your details below. We'll confirm availability and any delivery fee with you on WhatsApp.</p>
+    <div class="checkout-summary">
+      <h3>Your fudge order ♡</h3>
+      <div id="checkout-items"></div>
+      <div class="checkout-grand-total"><span>Fudge subtotal</span><span id="checkout-total">R0.00</span></div>
+    </div>
+
+    <form id="checkout-form">
+      <div class="checkout-field">
+        <label for="customer-name">Your name *</label>
+        <input id="customer-name" name="customerName" type="text" maxlength="80" placeholder="Your first and last name" autocomplete="name" required>
+      </div>
+
+      <div class="checkout-field">
+        <label>Would you like delivery or collection? *</label>
+        <div class="checkout-options">
+          <label class="choice-card"><input type="radio" name="orderType" value="Delivery" required> Delivery</label>
+          <label class="choice-card"><input type="radio" name="orderType" value="Collection" required> Collection</label>
+        </div>
+      </div>
+
+      <div id="delivery-fields" hidden>
+        <div class="checkout-field">
+          <label for="delivery-address">Delivery address *</label>
+          <textarea id="delivery-address" name="deliveryAddress" placeholder="Street address, suburb and city"></textarea>
+        </div>
+        <div class="checkout-field">
+          <label for="delivery-instructions">Delivery instructions (optional)</label>
+          <input id="delivery-instructions" name="deliveryInstructions" type="text" placeholder="Gate code, landmarks, etc.">
+        </div>
+      </div>
+
+      <div class="checkout-field">
+        <label for="preferred-date">Preferred date *</label>
+        <input id="preferred-date" name="preferredDate" type="date" required>
+        <p class="checkout-help">We'll confirm whether your preferred date is available.</p>
+      </div>
+
+      <div class="checkout-field">
+        <label for="gift-message">Gift message (optional)</label>
+        <textarea id="gift-message" name="giftMessage" maxlength="300" placeholder="Add a little note for the recipient..."></textarea>
+      </div>
+
+      <div class="checkout-payment">
+        <strong>♡ Payment by EFT</strong><br>
+        After you send your order, we'll confirm the order and delivery arrangements. You can then use the EFT banking details on our website. Please wait for confirmation before making payment, and send your proof of payment to us on WhatsApp.
+      </div>
+      <p class="checkout-error" id="checkout-error" role="alert"></p>
+      <button class="checkout-submit" type="submit">♡ PLACE ORDER ON WHATSAPP</button>
+    </form>
+  </div>
+</div>
+
 <script>
 /* BUSINESS DETAILS */
 const whatsappNumber = "27717838159";
-const businessEmail = "thesilkspoon@gmail.com";
-/* IMPORTANT: Replace the EFT placeholders below before publishing. */
+
+/* Replace these placeholders with your real banking details before publishing. */
 const paymentDetails = {
   accountName:"YOUR ACCOUNT NAME",
   bank:"YOUR BANK",
@@ -726,6 +691,7 @@ const paymentDetails = {
   accountType:"YOUR ACCOUNT TYPE",
   branchCode:"YOUR BRANCH CODE"
 };
+
 /* PRODUCT CATALOGUE */
 const products = [
   {
@@ -750,7 +716,7 @@ const products = [
     prices:{Small:50,Medium:75,Large:110}
   }
 ];
-/* PHOTO GALLERY */
+
 const photoGallery = [
   {image:"Images/gallery-1.jpeg",alt:"The Silk Spoon handmade fudge"},
   {image:"Images/gallery-2.jpeg",alt:"Beautifully packaged fudge"},
@@ -759,25 +725,27 @@ const photoGallery = [
   {image:"Images/gallery-5.jpeg",alt:"Miss Marie fudge"},
   {image:"Images/gallery-6.jpeg",alt:"The Silk Spoon gift box"}
 ];
-/* SOCIAL MEDIA GALLERIES */
+
 const instagramPosts = [
   {image:"Images/instagram-1.jpeg",url:"https://www.instagram.com/the.silk.spoon/",caption:"A little fudge love ♡"},
   {image:"Images/instagram-2.jpeg",url:"https://www.instagram.com/the.silk.spoon/",caption:"Behind the scenes 🎀"},
   {image:"Images/instagram-3.jpeg",url:"https://www.instagram.com/the.silk.spoon/",caption:"Our sweet favourites"}
 ];
+
 const tiktokPosts = [
   {image:"Images/tiktok-1.jpeg",url:"https://www.tiktok.com/@the.silk.spoon",caption:"A little day at The Silk Spoon ♡"},
   {image:"Images/tiktok-2.jpeg",url:"https://www.tiktok.com/@the.silk.spoon",caption:"Making our fudge 🎀"},
   {image:"Images/tiktok-3.jpeg",url:"https://www.tiktok.com/@the.silk.spoon",caption:"Sweet little moments"}
 ];
-/* SHOPPING CART */
+
 const cart = {};
 const boxCart = {};
-/* RENDER PRODUCTS */
+
+/* PRODUCT CARDS */
 function displayProducts() {
   const container = document.getElementById("products");
   container.innerHTML = products.map(product => {
-    const sizeOptions = Object.entries(product.prices).map(([size,price]) => {
+    const options = Object.entries(product.prices).map(([size,price]) => {
       const key = product.id + "-" + size;
       return `
         <button type="button" class="price-option" id="bar-${key}"
@@ -786,15 +754,12 @@ function displayProducts() {
         </button>
         <div class="quantity-row" id="quantity-row-${key}" style="display:none;">
           <label>Quantity</label>
-          <button type="button" class="quantity-btn"
-            onclick="changeQuantity(event,'${product.id}','${size}',-1)"
-            aria-label="Decrease quantity">−</button>
+          <button type="button" class="quantity-btn" onclick="changeQuantity(event,'${product.id}','${size}',-1)">−</button>
           <span class="quantity-value" id="quantity-${key}">1</span>
-          <button type="button" class="quantity-btn"
-            onclick="changeQuantity(event,'${product.id}','${size}',1)"
-            aria-label="Increase quantity">+</button>
+          <button type="button" class="quantity-btn" onclick="changeQuantity(event,'${product.id}','${size}',1)">+</button>
         </div>`;
     }).join("");
+
     return `
       <article class="product-card">
         <img class="product-photo ${product.id === "coffee" ? "contain" : ""}"
@@ -802,11 +767,12 @@ function displayProducts() {
         <div class="product-content">
           <h3>${product.name}</h3>
           <p>${product.description}</p>
-          <div class="prices">${sizeOptions}</div>
+          <div class="prices">${options}</div>
         </div>
       </article>`;
   }).join("");
 }
+
 function toggleSize(productId,size) {
   const key = productId + "-" + size;
   if (cart[key] !== undefined) delete cart[key];
@@ -814,6 +780,7 @@ function toggleSize(productId,size) {
   updateProducts();
   updateOrder();
 }
+
 function changeQuantity(event,productId,size,change) {
   event.stopPropagation();
   const key = productId + "-" + size;
@@ -824,6 +791,7 @@ function changeQuantity(event,productId,size,change) {
   updateProducts();
   updateOrder();
 }
+
 function updateProducts() {
   products.forEach(product => {
     Object.keys(product.prices).forEach(size => {
@@ -840,6 +808,7 @@ function updateProducts() {
     });
   });
 }
+
 /* CUSTOM FUDGE BOX */
 function displayBoxBuilder() {
   const container = document.getElementById("box-flavours");
@@ -848,16 +817,11 @@ function displayBoxBuilder() {
       const key = product.id + "-" + size;
       return `
         <div class="box-size-row">
-          <div class="box-size-info">
-            <strong>${size}</strong>
-            <span>R${price}</span>
-          </div>
+          <div class="box-size-info"><strong>${size}</strong><span>R${price}</span></div>
           <div class="box-quantity">
-            <button type="button" onclick="changeBoxQuantity('${key}',-1)"
-              aria-label="Decrease ${product.name} ${size} quantity">−</button>
+            <button type="button" onclick="changeBoxQuantity('${key}',-1)">−</button>
             <span id="box-quantity-${key}">0</span>
-            <button type="button" onclick="changeBoxQuantity('${key}',1)"
-              aria-label="Increase ${product.name} ${size} quantity">+</button>
+            <button type="button" onclick="changeBoxQuantity('${key}',1)">+</button>
           </div>
         </div>`;
     }).join("");
@@ -865,12 +829,14 @@ function displayBoxBuilder() {
   }).join("");
   updateBox();
 }
+
 function changeBoxQuantity(key,change) {
   const next = (boxCart[key] || 0) + change;
   if (next <= 0) delete boxCart[key];
   else if (next <= 99) boxCart[key] = next;
   updateBox();
 }
+
 function getBoxOrder() {
   const items = [];
   let total = 0;
@@ -890,6 +856,7 @@ function getBoxOrder() {
   });
   return {items,total,quantityTotal};
 }
+
 function updateBox() {
   products.forEach(product => {
     Object.keys(product.prices).forEach(size => {
@@ -904,6 +871,7 @@ function updateBox() {
     order.quantityTotal + (order.quantityTotal === 1 ? " piece selected" : " pieces selected");
   document.getElementById("add-box-button").disabled = order.items.length === 0;
 }
+
 function addBoxToOrder() {
   const order = getBoxOrder();
   const message = document.getElementById("box-message");
@@ -922,11 +890,9 @@ function addBoxToOrder() {
   updateProducts();
   updateOrder();
   message.textContent = "Your lovely fudge selection has been added to your order! ♡";
-  document.getElementById("fudge").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
+  document.getElementById("fudge").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 /* MAIN ORDER SUMMARY */
 function getOrder() {
   const items = [];
@@ -947,15 +913,13 @@ function getOrder() {
   });
   return {items,total,quantityTotal};
 }
+
 function updateOrder() {
   const order = getOrder();
   const summary = document.getElementById("order-summary");
-  document.getElementById("order-total").textContent =
-    "R" + order.total.toFixed(2);
-  document.getElementById("order-pieces").textContent =
-    "Total pieces: " + order.quantityTotal;
-  document.getElementById("whatsapp-button").disabled =
-    order.items.length === 0;
+  document.getElementById("order-total").textContent = "R" + order.total.toFixed(2);
+  document.getElementById("order-pieces").textContent = "Total pieces: " + order.quantityTotal;
+  document.getElementById("whatsapp-button").disabled = order.items.length === 0;
   if (!order.items.length) {
     summary.textContent = "Select your favourite fudge above or build your own box!";
     return;
@@ -966,57 +930,122 @@ function updateOrder() {
       <strong>R${item.subtotal.toFixed(2)}</strong>
     </div>`).join("");
 }
-/* WHATSAPP CHECKOUT */
-function sendFudgeOrder() {
+
+/* CHECKOUT */
+function openCheckout() {
   const order = getOrder();
   if (!order.items.length) {
     alert("Please select at least one fudge item first!");
     return;
   }
-  let message = "THE SILK SPOON 🎀\n";
-  message += "Handmade with love 🤎\n\n";
-  message += "♡ IMPORTANT ORDER NOTE ♡\n\n";
-  message += "Before sending your order, please complete the details in the section marked 'A FEW LITTLE DETAILS NEEDED FROM YOU' below. We need these details to arrange your order. 💌\n\n";
-  message += "------------------------------\n\n";
-  message += "Hi! I'd love to place an order with The Silk Spoon!\n\n";
-  message += "♡ MY LITTLE FUDGE ORDER 🍫\n\n";
-  order.items.forEach(item => {
-    message += "• " + item.name + " - " + item.size + " × " + item.quantity + "\n";
-    message += "  Subtotal: R" + item.subtotal.toFixed(2) + "\n\n";
-  });
-  message += "------------------------------\n";
-  message += "Total pieces: " + order.quantityTotal + "\n";
-  message += "ORDER TOTAL: R" + order.total.toFixed(2) + "\n\n";
-  message += "------------------------------\n\n";
-  message += "♡ A FEW LITTLE DETAILS NEEDED FROM YOU 💌\n\n";
-  message += "Please fill in each section before sending your order:\n\n";
-  message += "1. YOUR NAME\n   __________________________________\n\n";
-  message += "2. PREFERRED DELIVERY OR COLLECTION DATE\n   __________________________________\n\n";
-  message += "3. DELIVERY OR COLLECTION?\n   __________________________________\n\n";
-  message += "4. GIFT MESSAGE (IF APPLICABLE)\n   __________________________________\n\n";
-  message += "♡ Please don't forget to complete these details! ♡\n\n";
-  message += "------------------------------\n\n";
-  message += "♡ DELIVERY & COLLECTION 🚗\n\n";
-  message += "We offer delivery, or we can arrange collection at an agreed-upon spot that suits us both. 🤎\n\n";
-  message += "------------------------------\n\n";
-  message += "♡ EFT PAYMENT DETAILS ♡\n\n";
-  message += "Account Name: " + paymentDetails.accountName + "\n";
-  message += "Bank: " + paymentDetails.bank + "\n";
-  message += "Account Number: " + paymentDetails.accountNumber + "\n";
-  message += "Account Type: " + paymentDetails.accountType + "\n";
-  message += "Branch Code: " + paymentDetails.branchCode + "\n\n";
-  message += "Payment Reference: Your name and surname\n\n";
-  message += "Please send your proof of payment on WhatsApp.\n\n";
-  message += "Your order will be confirmed once payment has been received.\n\n";
-  message += "------------------------------\n\n";
-  message += "Thank you for supporting our little handmade fudge business! 🇿🇦\n\n";
-  message += "The Silk Spoon – a little sweetness in every bite. 🎀🤎";
-  const url =
-    "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
-  window.open(url,"_blank");
+  document.getElementById("checkout-items").innerHTML = order.items.map(item => `
+    <div class="checkout-summary-line">
+      <span>${item.quantity} × ${item.name} (${item.size})</span>
+      <strong>R${item.subtotal.toFixed(2)}</strong>
+    </div>`).join("");
+  document.getElementById("checkout-total").textContent = "R" + order.total.toFixed(2);
+  document.getElementById("checkout-error").style.display = "none";
+  document.getElementById("checkout-modal").classList.add("open");
+  document.body.style.overflow = "hidden";
 }
+
+function closeCheckout() {
+  document.getElementById("checkout-modal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("checkout-modal").addEventListener("click",event => {
+  if (event.target.id === "checkout-modal") closeCheckout();
+});
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") closeCheckout();
+});
+
+document.querySelectorAll('input[name="orderType"]').forEach(input => {
+  input.addEventListener("change",() => {
+    const isDelivery = document.querySelector('input[name="orderType"]:checked')?.value === "Delivery";
+    const deliveryFields = document.getElementById("delivery-fields");
+    const address = document.getElementById("delivery-address");
+    deliveryFields.hidden = !isDelivery;
+    address.required = isDelivery;
+    if (!isDelivery) address.value = "";
+  });
+});
+
+/* Prevent customers selecting a date in the past */
+const preferredDate = document.getElementById("preferred-date");
+const localToday = new Date();
+const localDate = new Date(localToday.getTime() - localToday.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+preferredDate.min = localDate;
+
+/* CREATE THE WHATSAPP ORDER */
+document.getElementById("checkout-form").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const order = getOrder();
+  if (!order.items.length) {
+    closeCheckout();
+    alert("Your cart is empty. Please select your fudge first.");
+    return;
+  }
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = String(data.get("customerName") || "").trim();
+  const orderType = String(data.get("orderType") || "");
+  const date = String(data.get("preferredDate") || "");
+  const address = String(data.get("deliveryAddress") || "").trim();
+  const instructions = String(data.get("deliveryInstructions") || "").trim();
+  const gift = String(data.get("giftMessage") || "").trim();
+  const error = document.getElementById("checkout-error");
+
+  if (!name || !orderType || !date || (orderType === "Delivery" && !address)) {
+    error.textContent = "Please complete your name, order type, preferred date and delivery address (if applicable).";
+    error.style.display = "block";
+    return;
+  }
+
+  let message = "THE SILK SPOON 🎀\n";
+  message += "Hi! I'd love to place an order. 🤎\n\n";
+  message += "♡ MY FUDGE ORDER ♡\n";
+
+  order.items.forEach(item => {
+    message += "• " + item.name + " — " + item.size + " × " + item.quantity + " = R" + item.subtotal.toFixed(2) + "\n";
+  });
+
+  message += "\nTotal pieces: " + order.quantityTotal + "\n";
+  message += "Fudge subtotal: R" + order.total.toFixed(2) + "\n";
+  message += "(Delivery fee, if applicable, to be confirmed.)\n\n";
+  message += "♡ CUSTOMER DETAILS ♡\n";
+  message += "Name: " + name + "\n";
+  message += "Order type: " + orderType + "\n";
+  message += "Preferred date: " + date + "\n";
+
+  if (orderType === "Delivery") {
+    message += "Delivery address: " + address + "\n";
+    if (instructions) message += "Delivery instructions: " + instructions + "\n";
+  }
+
+  if (gift) message += "Gift message: " + gift + "\n";
+
+  message += "\n♡ PAYMENT ♡\n";
+  message += "I understand payment is by EFT. Please confirm my order and any delivery fee, then confirm the payment details. I will send proof of payment once paid.\n\n";
+  message += "Thank you for supporting The Silk Spoon! 🇿🇦🎀";
+
+  const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+  const whatsappWindow = window.open(url,"_blank");
+
+  if (!whatsappWindow) {
+    error.textContent = "Your browser blocked the WhatsApp window. Please allow pop-ups and try again.";
+    error.style.display = "block";
+    return;
+  }
+  closeCheckout();
+});
+
 /* CUSTOMER REVIEWS */
 const REVIEW_STORAGE_KEY = "silkSpoonCustomerReviews";
+
 function getReviews() {
   try {
     const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
@@ -1027,38 +1056,34 @@ function getReviews() {
     return [];
   }
 }
+
 function displayReviews() {
   const reviews = getReviews();
   const container = document.getElementById("reviews-container");
   const averageElement = document.getElementById("average-rating");
   const starsElement = document.getElementById("average-stars");
   const countElement = document.getElementById("review-count");
+
   if (!reviews.length) {
     averageElement.textContent = "—";
     starsElement.textContent = "☆☆☆☆☆";
     countElement.textContent = "No reviews yet";
-    container.innerHTML =
-      `<div class="empty-reviews">Be the first to share your sweet experience! ♡</div>`;
+    container.innerHTML = '<div class="empty-reviews">Be the first to share your sweet experience! ♡</div>';
     return;
   }
-  const average = reviews.reduce(
-    (sum,review) => sum + Number(review.rating),0
-  ) / reviews.length;
+
+  const average = reviews.reduce((sum,review) => sum + Number(review.rating),0) / reviews.length;
   averageElement.textContent = average.toFixed(1);
-  starsElement.textContent =
-    "★".repeat(Math.round(average)) +
-    "☆".repeat(5-Math.round(average));
-  countElement.textContent =
-    reviews.length +
-    (reviews.length === 1 ? " customer review" : " customer reviews");
+  starsElement.textContent = "★".repeat(Math.round(average)) + "☆".repeat(5-Math.round(average));
+  countElement.textContent = reviews.length + (reviews.length === 1 ? " customer review" : " customer reviews");
   container.replaceChildren();
+
   reviews.slice().reverse().forEach(review => {
     const card = document.createElement("article");
     card.className = "review-card";
     const starLine = document.createElement("div");
     starLine.className = "stars";
-    starLine.textContent =
-      "★".repeat(review.rating) + "☆".repeat(5-review.rating);
+    starLine.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
     const heading = document.createElement("h3");
     heading.textContent = review.name;
     const paragraph = document.createElement("p");
@@ -1070,23 +1095,22 @@ function displayReviews() {
     container.appendChild(card);
   });
 }
+
 document.getElementById("review-form").addEventListener("submit",function(event) {
   event.preventDefault();
   const name = document.getElementById("review-name").value.trim();
   const rating = Number(document.getElementById("review-rating").value);
   const reviewText = document.getElementById("review-text").value.trim();
   const message = document.getElementById("review-message");
+
   if (!name || !reviewText || rating < 1 || rating > 5) {
     message.textContent = "Please complete all fields before submitting. ♡";
     return;
   }
+
   const reviews = getReviews();
-  reviews.push({
-    name,
-    rating,
-    text:reviewText,
-    date:new Date().toLocaleDateString("en-ZA")
-  });
+  reviews.push({name,rating,text:reviewText,date:new Date().toLocaleDateString("en-ZA")});
+
   try {
     localStorage.setItem(REVIEW_STORAGE_KEY,JSON.stringify(reviews));
     this.reset();
@@ -1097,6 +1121,7 @@ document.getElementById("review-form").addEventListener("submit",function(event)
     console.error(error);
   }
 });
+
 /* PHOTO GALLERY */
 function displayPhotoGallery() {
   const container = document.getElementById("photo-gallery");
@@ -1116,6 +1141,7 @@ function displayPhotoGallery() {
     container.appendChild(link);
   });
 }
+
 /* INSTAGRAM AND TIKTOK GALLERIES */
 function displaySocialGallery(posts,containerId) {
   const container = document.getElementById(containerId);
@@ -1137,7 +1163,8 @@ function displaySocialGallery(posts,containerId) {
     container.appendChild(link);
   });
 }
-/* INITIALISE THE WEBSITE */
+
+/* INITIALISE WEBSITE */
 displayProducts();
 displayBoxBuilder();
 updateProducts();
