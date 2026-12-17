@@ -308,77 +308,132 @@ footer {
 }
 .floating-whatsapp:hover { transform:scale(1.08); }
 
-/* WHATSAPP CHECKOUT WINDOW */
-.checkout-modal {
-  position:fixed; inset:0; z-index:2000; display:none;
-  align-items:center; justify-content:center; padding:18px;
-  background:rgba(35,22,15,.58); overflow-y:auto;
-}
-.checkout-modal.open { display:flex; }
-.checkout-panel {
-  position:relative; width:min(100%,650px); max-height:92vh;
-  overflow-y:auto; background:var(--cream); border:1px solid var(--line);
-  border-radius:18px; padding:26px; box-shadow:0 15px 50px rgba(0,0,0,.22);
-}
-.checkout-close {
-  position:absolute; right:16px; top:12px; border:0;
-  background:transparent; color:var(--brown); font-size:28px; cursor:pointer;
-}
-.checkout-panel h2 {
-  text-align:center; color:var(--brown); font-size:29px;
-  font-weight:normal; font-style:italic; margin:4px 25px 8px;
-}
-.checkout-subtitle {
-  text-align:center; font:13px/1.6 Arial,sans-serif;
-  margin:0 auto 20px; max-width:480px;
-}
-.checkout-summary {
-  background:white; border:1px solid var(--line);
-  border-radius:12px; padding:15px; margin:15px 0;
-}
-.checkout-summary h3 { color:var(--brown); font-size:19px; font-weight:normal; margin:0 0 8px; }
-.checkout-summary-line {
-  display:flex; justify-content:space-between; gap:12px;
-  padding:7px 0; border-bottom:1px solid var(--line);
-  font:13px/1.5 Arial,sans-serif;
-}
-.checkout-summary-line:last-child { border-bottom:0; }
-.checkout-grand-total {
-  display:flex; justify-content:space-between; gap:12px;
-  margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
-  color:var(--brown); font-weight:bold;
-}
-.checkout-field { margin:13px 0; }
-.checkout-field label {
-  display:block; margin-bottom:6px;
-  font:bold 13px Arial,sans-serif; color:var(--dark);
-}
-.checkout-field input,.checkout-field textarea,.checkout-field select {
-  width:100%; padding:12px; border:1px solid var(--line);
-  border-radius:8px; background:white; color:var(--dark); font:14px Arial,sans-serif;
-}
-.checkout-field textarea { min-height:75px; resize:vertical; }
-.checkout-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.choice-card {
-  display:flex; align-items:center; gap:8px; padding:12px;
-  border:1px solid var(--line); border-radius:9px;
-  background:white; font:13px Arial,sans-serif; cursor:pointer;
-}
-.choice-card:has(input:checked) { border-color:var(--brown); background:var(--peach); }
-.choice-card input { accent-color:var(--brown); }
-.checkout-help { font:12px/1.5 Arial,sans-serif; color:#80695C; margin:6px 0; }
-.checkout-payment {
-  background:var(--blush); border-radius:10px; padding:14px;
-  margin:16px 0; font:13px/1.6 Arial,sans-serif;
-}
-.checkout-payment strong { color:var(--brown); }
-.checkout-error { color:#a12e2e; font:13px Arial,sans-serif; margin:10px 0; display:none; }
-.checkout-submit {
-  width:100%; padding:15px; border:0; border-radius:30px;
-  background:var(--brown); color:white; font:13px Arial,sans-serif;
-  letter-spacing:.8px; cursor:pointer;
-}
-.checkout-submit:hover { background:var(--dark); }
+<!-- CHECKOUT WINDOW -->
+<div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="checkout-panel">
+    <button class="checkout-close" type="button" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+
+    <h2 id="checkout-title">A Few Little Details 🎀</h2>
+    <p class="checkout-subtitle">
+      Your fudge selection is ready! Add your details below and we'll take care of the sweet little details together. ♡
+    </p>
+
+    <div class="checkout-summary">
+      <h3>Your fudge order ♡</h3>
+      <div id="checkout-items"></div>
+
+      <div class="checkout-summary-line">
+        <span>Fudge subtotal</span>
+        <strong id="checkout-subtotal">R0.00</strong>
+      </div>
+
+      <div class="checkout-summary-line">
+        <span>Delivery / collection fee</span>
+        <strong id="checkout-fee">R0.00</strong>
+      </div>
+
+      <div class="checkout-grand-total">
+        <span>Total to pay</span>
+        <span id="checkout-total">R0.00</span>
+      </div>
+    </div>
+
+    <form id="checkout-form">
+      <div class="checkout-field">
+        <label for="customer-name">Your name *</label>
+        <input id="customer-name" name="customerName" type="text"
+          maxlength="80" placeholder="Your first and last name"
+          autocomplete="name" required>
+      </div>
+
+      <div class="checkout-field">
+        <label>How would you like to receive your fudge? *</label>
+
+        <div class="checkout-options">
+          <label class="choice-card">
+            <input type="radio" name="orderType" value="Standard Delivery" required>
+            Standard Delivery – R10
+          </label>
+
+          <label class="choice-card">
+            <input type="radio" name="orderType" value="Collection" required>
+            Collection – Free
+          </label>
+
+          <label class="choice-card">
+            <input type="radio" name="orderType" value="Courier Guy Locker" required>
+            Courier Guy Locker – R10
+          </label>
+        </div>
+      </div>
+
+      <!-- STANDARD DELIVERY DETAILS -->
+      <div id="delivery-fields" hidden>
+        <div class="checkout-field">
+          <label for="delivery-address">Delivery address *</label>
+          <textarea id="delivery-address" name="deliveryAddress"
+            placeholder="Street address, suburb and city"></textarea>
+        </div>
+
+        <div class="checkout-field">
+          <label for="delivery-instructions">Delivery instructions (optional)</label>
+          <input id="delivery-instructions" name="deliveryInstructions"
+            type="text" placeholder="Gate code, landmarks, etc.">
+        </div>
+
+        <p class="checkout-help">
+          ♡ Standard delivery has a flat R10 fee.
+        </p>
+      </div>
+
+      <!-- COLLECTION DETAILS -->
+      <div id="collection-fields" hidden>
+        <div class="checkout-payment">
+          <strong>♡ Collection is free!</strong><br>
+          Once we receive your order, we'll confirm a convenient collection spot with you on WhatsApp.
+        </div>
+      </div>
+
+      <!-- COURIER GUY LOCKER DETAILS -->
+      <div id="locker-fields" hidden>
+        <div class="checkout-field">
+          <label for="locker-address">Courier Guy locker address / location *</label>
+          <textarea id="locker-address" name="lockerAddress"
+            placeholder="Enter your preferred Courier Guy locker location and address"></textarea>
+        </div>
+
+        <p class="checkout-help">
+          ♡ Courier Guy locker delivery has a flat R10 fee. We'll confirm the locker details with you on WhatsApp.
+        </p>
+      </div>
+
+      <div class="checkout-field">
+        <label for="preferred-date">Preferred date *</label>
+        <input id="preferred-date" name="preferredDate" type="date" required>
+        <p class="checkout-help">
+          We'll confirm whether your preferred date is available.
+        </p>
+      </div>
+
+      <div class="checkout-field">
+        <label for="gift-message">Gift message (optional)</label>
+        <textarea id="gift-message" name="giftMessage"
+          maxlength="300" placeholder="Add a little note for the recipient..."></textarea>
+      </div>
+
+      <div class="checkout-payment">
+        <strong>♡ A little note about payment</strong><br>
+        Payment is by EFT. Once we confirm your order and delivery arrangements, we'll provide your payment details. Please wait for our confirmation before making payment, then send us your proof of payment on WhatsApp. Thank you for supporting our little business! 🤎
+      </div>
+
+      <p class="checkout-error" id="checkout-error" role="alert"></p>
+
+      <button class="checkout-submit" type="submit">
+        ♡ PLACE MY ORDER ON WHATSAPP
+      </button>
+    </form>
+  </div>
+</div>
 
 @media(max-width:760px) {
   .hero { min-height:390px; text-align:center; padding:35px 22px; justify-content:center; background-position:60% center; }
